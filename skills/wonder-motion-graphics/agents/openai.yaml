@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wonder Motion Graphics"
+  short_description: "Short 2D and 3D films made in code, from idea to delivery files"
+  default_prompt: "Use $wonder-motion-graphics to make a short motion graphics film from my idea, with sound, a review and delivery files."
