@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wonder 3D Worlds"
+  short_description: "Streets, rooms, gardens, water and fog that look real and run in a browser"
+  default_prompt: "Use $wonder-3d-worlds to build a small courtyard with a tree and a pool that I can walk through by day and at dusk."
