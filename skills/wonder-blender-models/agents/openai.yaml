@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender models for the web"
+  short_description: "Turn pictures or a raw mesh into a light, textured, rigged GLB and prove that it looks right"
+  default_prompt: "Use $wonder-blender-models to turn my raw character mesh into a light, rigged GLB for a Three.js page."
