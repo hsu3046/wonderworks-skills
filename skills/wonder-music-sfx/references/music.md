@@ -42,7 +42,7 @@ It confirms the tempo, finds bar lines and lists stretches of whole bars whose s
 node scripts/cut_audio.mjs music song.mp3 theme.m4a --start 2.6207 --end 65.2294 --gain -3
 ```
 
-The file keeps the opening. It is heard once from 0, then `[start, end]` repeats. The last 40 ms of the loop run into what came before its start, and one second of the loop follows the end as a safety margin.
+`--loop-only` gives just the part that repeats, for players that loop a whole file. Without it the file keeps the opening. It is heard once from 0, then `[start, end]` repeats. The last 40 ms of the loop run into what came before its start, and one second of the loop follows the end as a safety margin.
 
 Several parts in one file: cut each, join them with ffmpeg, and add the length of the first to the times of the second.
 

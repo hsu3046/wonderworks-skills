@@ -72,10 +72,11 @@ for (const file of files) {
     rows.push(r);
   } catch (e) { failed = true; rows.push({file: basename(file), notes: [e.message]}); }
 }
-const good = rows.filter(r => r.seconds !== undefined);
+let common; const good = rows.filter(r => r.seconds !== undefined);
 if (args.includes('--variants') && good.length > 1) {
   const m = good.map(r => r.moment), spread = Math.max(...m) - Math.min(...m);
-  if (spread > 1.5) good[m.indexOf(Math.min(...m))].notes.push(`These versions differ by ${spread.toFixed(1)} LU. Equal peaks are not equal loudness: level them by "moment".`);
+  if (spread > 1.5) good[m.indexOf(Math.min(...m))].notes.push(`These versions differ by ${spread.toFixed(1)} LU. Equal peaks are not equal loudness.`);
+  common = Math.floor((Math.min(...good.map(r => r.moment - r.peak)) - 1.5) * 10) / 10;
 }
 if (args.includes('--json')) console.log(JSON.stringify(rows, null, 1));
 else {
@@ -85,5 +86,6 @@ else {
     else console.log(r.file);
     for (const note of r.notes) console.log('  → ' + note);
   }
+  if (common !== undefined) console.log(`All of them can reach ${common.toFixed(1)} LUFS without clipping: cut each with --loud ${common.toFixed(1)}`);
 }
 process.exitCode = failed ? 1 : 0;

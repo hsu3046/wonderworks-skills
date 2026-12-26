@@ -5,9 +5,10 @@
 ## Connect it
 
 ```ts
-import {chance, createSound, near} from './sound';
+import {chance, createSound} from './sound';
 
-const sound = createSound(button, mixer => {
+interface State {rolling: boolean; pace: number; grounded: boolean}
+const sound = createSound<State>(button, mixer => {
   const rolling = mixer.loop('sounds/wheels.m4a', 6.5);      // address, seconds that repeat
   const landing = mixer.takes('sounds/land-1.m4a', 'sounds/land-2.m4a');
   const roar = mixer.noise({filter: 'bandpass', hz: 780});   // stands in until the file is there

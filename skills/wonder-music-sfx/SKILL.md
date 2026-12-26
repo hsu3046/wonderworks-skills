@@ -29,9 +29,9 @@ Sound is where a scene that looks good still feels false. In our blind test an e
    ```sh
    node scripts/measure_audio.mjs takes/*.wav --variants
    ```
-4. **Cut.** A hit starts within a millisecond; a bed has no join; music repeats on a bar line:
+4. **Cut.** A hit starts within a millisecond, versions of one event are equally loud, a bed has no join, music repeats on a bar line:
    ```sh
-   node scripts/cut_audio.mjs once in.wav land-1.m4a --from 1.2 --length 0.8
+   node scripts/cut_audio.mjs once in.wav land-1.m4a --from 1.2 --length 0.8 --loud -27
    node scripts/cut_audio.mjs bed  in.wav rain.m4a --from 1 --length 10
    node scripts/loop_points.mjs song.mp3 --bpm 92
    node scripts/cut_audio.mjs music song.mp3 theme.m4a --start 2.62 --end 65.23
@@ -44,11 +44,13 @@ Sound is where a scene that looks good still feels false. In our blind test an e
 6. **Mix it into the scene** with [assets/sound.ts](assets/sound.ts), a mixer without packages. Read [mixing.md](references/mixing.md).
 7. **Write down the origin** of every file, with a notice from the rights page.
 
+The scripts are tools: read their `--help`, not their code. They also cover loops without an introduction, stereo, WAV, and beds made from less than a second. Prefer them to new code: the joins, fades and levels come from finished works.
+
 ## Rules that decide the result
 
 - **Dry recordings, one shared room.** Ask for “close microphone, dry” and add the echo of the place in the mixer. A recording with its own echo never fits.
 - **Never the same twice.** Vary speed by 3% and level by 10% on each play, and do not repeat a version back to back.
-- **Equal peaks are not equal loudness.** Four landings with the same peak differed by 6 LU. Compare the loudest 0.4 seconds.
+- **Equal peaks are not equal loudness.** Four landings with the same peak differed by 6 LU. Compare the loudest 0.4 seconds; `--variants` names a level that all can reach.
 - **Sound starts silent.** Browsers block audio before a click, and people dislike surprises. Offer a visible button and download recordings only after it is pressed.
 - **A missing file must not stop the scene.** Keep a sound made in code as a stand-in.
 - **AAC (`.m4a`) for anything that repeats.** MP3 gets about 40 ms of silence in some browsers.
