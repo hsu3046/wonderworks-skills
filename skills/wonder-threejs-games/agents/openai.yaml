@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wonder Three.js Games"
+  short_description: "Controls, movement, falls, shooting and balance for browser games"
+  default_prompt: "Use $wonder-threejs-games to build a small third-person browser game with waves, and test it by playing it."
