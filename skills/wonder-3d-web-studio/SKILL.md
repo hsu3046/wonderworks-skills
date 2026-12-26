@@ -1,6 +1,6 @@
 ---
 name: wonder-3d-web-studio
-description: Plan, direct, check and finish an interactive 3D web work from idea to release — a scene, game, simulation, venue or gallery piece. Covers choosing the look, splitting work, loading, phones, screenshots, speed comparison and preview films. Use at the start of any 3D web project, when a scene looks cheap, stutters or loads slowly, or before showing it to anyone. Not for ordinary websites. (3D 웹 작품, 인터랙티브 3D, Three.js 프로젝트, 성능 측정, 미리보기 영상)
+description: Plan, direct, check and finish an interactive 3D web work from idea to release. Covers choosing the look, splitting work, loading, phones, and scripts that take screenshots, compare frame rates before and after a change, and record preview films. Use to start a 3D web project, when a scene looks cheap, stutters or loads slowly, and before showing it. Not for ordinary websites. (3D 웹 작품, 인터랙티브 3D, Three.js 프로젝트, 성능 비교, 미리보기 영상)
 license: GPL-3.0-only
 compatibility: Scripts need Node 22+ and Chrome or Chromium; recording also needs ffmpeg.
 ---
