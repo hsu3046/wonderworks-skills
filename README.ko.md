@@ -18,7 +18,7 @@
 
 ## 설치
 
-[Node.js](https://nodejs.org) 22 이상이 필요합니다. 이 폴더를 받은 뒤, 쓰는 에이전트에 연결합니다.
+[Node.js](https://nodejs.org) 22.18 이상이 필요합니다. 이 폴더를 받은 뒤, 쓰는 에이전트에 연결합니다.
 
 ```bash
 node tools/link.mjs claude codex
@@ -32,7 +32,8 @@ node tools/link.mjs claude codex
 |---|---|
 | 소리 자르기, 녹화, 그림 자르기 | [ffmpeg](https://ffmpeg.org) |
 | 화면 촬영, 속도 측정, 녹화 | Chrome 또는 Chromium |
-| 모델, 미리 계산한 빛, 영상 렌더링 | [Blender](https://www.blender.org) 5 |
+| 모델, 미리 계산한 빛, 영상의 3D 장면 | [Blender](https://www.blender.org) 5.2 이상 |
+| 모션 그래픽 영상 | Python 3.10 이상, numpy, skia-python |
 | 모델·그림·소리 생성 | Tripo 또는 힉스필드 계정. 선택 사항이며 크레딧이 듭니다 |
 
 모든 스킬에 유료 서비스 없이 하는 방법도 있습니다.

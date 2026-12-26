@@ -18,7 +18,7 @@ They follow the open [Agent Skills](https://agentskills.io/specification) format
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 22 or later. Get this folder, then link it for the agent you use:
+You need [Node.js](https://nodejs.org) 22.18 or later. Get this folder, then link it for the agent you use:
 
 ```bash
 node tools/link.mjs claude codex
@@ -32,7 +32,8 @@ Some steps need more, and each skill says so before it begins:
 |---|---|
 | Sound, recording, sheets | [ffmpeg](https://ffmpeg.org) |
 | Screenshots, speed, recording | Chrome or Chromium |
-| Models, baked light, rendered films | [Blender](https://www.blender.org) 5 |
+| Models, baked light, 3D shots in films | [Blender](https://www.blender.org) 5.2 or later |
+| Motion graphics films | Python 3.10 or later, numpy, skia-python |
 | Generated models, pictures, sound | An account with Tripo or Higgsfield. Optional, and costs credits |
 
 Every skill also describes a way without paid services.
