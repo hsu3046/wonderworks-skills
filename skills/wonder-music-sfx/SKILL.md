@@ -1,0 +1,64 @@
+---
+name: wonder-music-sfx
+description: Make music and sound effects for games, 3D scenes and films — find CC0 recordings, prompt music and effect generators, cut seamless loops, level, compare blind, and mix in Web Audio so sound follows the scene. Use when adding or improving BGM, SFX, ambience or voices, when sound feels fake or a loop clicks, or when its licence matters. Not for player interfaces or playlists. (배경음악, 효과음, BGM, 반복 음악, 효과음 라이선스)
+license: GPL-3.0-only
+compatibility: Scripts need Node 22+ and ffmpeg. Generation is optional and needs an account with a sound service.
+---
+
+# Music and sound effects
+
+Sound is where a scene that looks good still feels false. In our blind test an effect synthesised in code was never picked when a recording or a generated one stood beside it (ten sounds, one listener). But sound made in code follows the scene better than any file. Use each for what it does well.
+
+## Choose the source for each sound
+
+| Sound | First choice |
+|---|---|
+| You hear the material: gun, glass, metal, wood, water, footstep, voice | A recording. Look for CC0 first, generate what you cannot find |
+| It changes all the time: wind, whoosh, engine, tension | Code: filtered noise and oscillators |
+| Interface sounds, bells tuned to the music | Code |
+| Long bed: rain, waterfall, crowd, room | Recording or generated, made endless |
+| Music | One generated or composed piece, cut into parts that loop |
+
+**Before anything else ask where the files will be published.** In a public repository or web page anybody can download the file by itself, and many licences forbid exactly that. The table in [sources-and-rights.md](references/sources-and-rights.md) decides what you may use. Generation costs money: quote it and get a yes first.
+
+## Order of work
+
+1. **List the sounds**: name, moment, once or lasting, number of versions, length. Three or four versions for a frequent hit, one or two for a bed. Leave out what code will do.
+2. **Collect** candidates: CC0, then generated. Keep the raw files outside the repository, with address, author, licence and date for each. Prompts: [sound-effects.md](references/sound-effects.md), [music.md](references/music.md).
+3. **Measure** and drop what is unusable:
+   ```sh
+   node scripts/measure_audio.mjs takes/*.wav --variants
+   ```
+4. **Cut.** A hit starts within a millisecond; a bed has no join; music repeats on a bar line:
+   ```sh
+   node scripts/cut_audio.mjs once in.wav land-1.m4a --from 1.2 --length 0.8
+   node scripts/cut_audio.mjs bed  in.wav rain.m4a --from 1 --length 10
+   node scripts/loop_points.mjs song.mp3 --bpm 92
+   node scripts/cut_audio.mjs music song.mp3 theme.m4a --start 2.62 --end 65.23
+   ```
+5. **Let ears choose.** Measurements only sort out faults. Put the present sound among the candidates; if it wins, change nothing:
+   ```sh
+   node scripts/listening_test.mjs test.json out/
+   ```
+   You cannot hear. Give the page to the user and wait for their choice. If nobody listened, say so in your report instead of calling a sound good.
+6. **Mix it into the scene** with [assets/sound.ts](assets/sound.ts), a mixer without packages. Read [mixing.md](references/mixing.md).
+7. **Write down the origin** of every file, with a notice from the rights page.
+
+## Rules that decide the result
+
+- **Dry recordings, one shared room.** Ask for “close microphone, dry” and add the echo of the place in the mixer. A recording with its own echo never fits.
+- **Never the same twice.** Vary speed by 3% and level by 10% on each play, and do not repeat a version back to back.
+- **Equal peaks are not equal loudness.** Four landings with the same peak differed by 6 LU. Compare the loudest 0.4 seconds.
+- **Sound starts silent.** Browsers block audio before a click, and people dislike surprises. Offer a visible button and download recordings only after it is pressed.
+- **A missing file must not stop the scene.** Keep a sound made in code as a stand-in.
+- **AAC (`.m4a`) for anything that repeats.** MP3 gets about 40 ms of silence in some browsers.
+- **The scene sets the level**, frame by frame, from speed, distance and contact. Trigger hits on a change of state, never on “is on the ground”.
+- **Pause means silence**: when the scene pauses, when the tab is hidden, and when the sound is switched off.
+
+## Report
+
+Tell the user which sounds are recordings, generated or code; what each costs in size and credits; the licence of each; what was checked by measurement and what a person has heard. Name what you could not test, usually real phones and Safari.
+
+## Neighbours
+
+Playback bars, mute buttons across pages, playlists and crossfades between films belong to `web-media-experience`. Accounts, prices and batches of generation services belong to `wonder-tripo-higgsfield`. A narrated or scored film belongs to `wonder-motion-graphics`. Use them if they are installed.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Music & sound effects"
+  short_description: "Find, make, cut, judge and mix music and sound for games and 3D scenes"
+  default_prompt: "Use $wonder-music-sfx to give this scene looping music and convincing sound effects that I may publish."

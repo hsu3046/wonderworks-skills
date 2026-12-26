@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D web studio"
+  short_description: "Direct, check and finish an interactive 3D web work from idea to release"
+  default_prompt: "Use $wonder-3d-web-studio to plan this 3D web scene, build it in the right order, and check it with pictures and numbers."

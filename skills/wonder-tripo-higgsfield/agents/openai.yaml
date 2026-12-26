@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tripo & Higgsfield assets"
+  short_description: "Generate 3D models, pictures and sound with little waste, and keep the rights in order"
+  default_prompt: "Use $wonder-tripo-higgsfield to turn my character picture into a clean 3D source model within a credit budget."
