@@ -20,6 +20,8 @@ This skill holds the whole together: what to decide first, in which order to bui
 
 Without them, go on with what is here.
 
+A project may have skills or documents of its own for adding, filming and releasing works. Read those first: their lengths, sizes and names win over the values here.
+
 ## 1. Agree on the picture
 
 Write down in five lines: what the visitor sees first, what they can do, how it feels, what it must not become, and where it will be published. The last line decides rights, file sizes and phones.
@@ -52,6 +54,8 @@ Check motion in a film, not in single pictures: feet that slide, objects that po
 ```sh
 node scripts/record.mjs http://localhost:5173 look.mp4 --seconds 8 --before "click:#start;wait:1"
 ```
+
+That films in real time, which is right for finding faults. Draw a film for others one frame at a time, at 60 fps: `--draw`, explained in [check-and-film.md](references/check-and-film.md).
 
 ## 4. Measure instead of guessing
 

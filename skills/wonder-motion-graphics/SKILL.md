@@ -15,8 +15,8 @@ A film in code is a function of time: the same second always gives the same pict
 2. **Find one idea** and say it as one sentence about something that *happens*: "a little 1 drops on 9,999 and is carried from column to column". A list of features is not an idea.
 3. **Write a beat sheet** on a tempo whose beat is a whole number of frames (at 60 fps: 90, 100, 120, 150 BPM; at 24 fps: 80, 90, 96, 120). For each beat: what moves, what is heard, which words. Something happens in the first second; the point lands about two thirds in; the end holds.
 4. **Choose the medium** with the table below.
-5. **Make three style frames first**: opening, turning point, end. They must look finished as stills; motion never saves a weak frame.
-6. **Draft** at half size without motion blur. Fix timing here, while a change costs seconds.
+5. **Make three style frames first**: opening, turning point, end. They must look finished as stills.
+6. **Draft** at half size without motion blur. Fix timing here.
 7. **Add sound** from the same time variables as the picture, then render the master.
 8. **Review** with the script *and* your eyes, change what is weak, render again. Plan at least one such round.
 9. **Deliver** the files each place needs. Say what you did not check.
@@ -27,15 +27,16 @@ A film in code is a function of time: the same second always gives the same pict
 | --- | --- | --- |
 | Letters, flat shapes, numbers, diagrams | `film.py`, draw on a canvas | 0.1 s a finished 1080p frame, 0.4 s with many blurs |
 | Shapes a formula can describe, liquid, patterns, endless space | `blender_gl_film.py`, shader shot | Real light, blur and depth from about 40 lines |
-| Meshes, 3D letters, imported models | `blender_gl_film.py`, scene shot in EEVEE | Ordinary Blender scenes, no shader |
+| Meshes, 3D letters, imported models | `blender_gl_film.py`, scene shot in EEVEE | Ordinary Blender scenes |
 | Glass, light through materials | the same with `--engine CYCLES` | Honest light, slower; test few samples first |
-| Faces, hands, acting, real places | filmed or generated footage | Code does these badly; add words and graphics on top |
+| Web layouts, captions, cuts the user will edit by hand | the `hyperframes` skill, if installed | HTML timeline, also drawn frame by frame |
+| Faces, hands, acting, real places | filmed or generated footage | Code does these badly; add graphics on top |
 
 Mix freely: write 3D shots as numbered pictures, then add letters, graphics and sound in `film.py`.
 
 ## Commands
 
-Paths start in this skill's folder. Copy `assets/example_film.py` to your project and replace what it draws. A master takes minutes: run it in the background.
+Paths start in this skill's folder. Copy `assets/example_film.py` to your project and replace what it draws. Run masters in the background.
 
 ```
 python scripts/film.py --tools                                     # all functions for picture and sound

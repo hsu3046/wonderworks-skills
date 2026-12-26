@@ -44,6 +44,18 @@ Prove each check once by breaking the thing on purpose. A check that never faile
 
 A gallery that runs ten live scenes is slow. Show films, and start the scene on a click.
 
+**Smooth films are drawn, not recorded.** A recording in real time catches the frames that the computer managed just then: they sit unevenly, and fast things jump. On a heavy test page, a bar that should move 4 pixels a frame moved between 0 and 16, and 66 of 180 frames stood still; drawn, it moved 4.0 every time. Instead advance the scene by exactly 1/60 second, take the picture, and repeat, however long each one takes:
+
+```sh
+node scripts/record.mjs http://localhost:4173 preview.mp4 --draw renderAt --size 1200x800 --seconds 6 --fps 60
+```
+
+The page offers `renderAt(seconds)`. If the scene has a fixed step, let it run the missing steps with the same seed and a scripted input, then draw once. Clocks (`performance.now`, `Date.now`) and unseeded chance must not reach the scene.
+
+HyperFrames renders the same way: it moves a paused timeline from frame to frame. If its skill is installed, use it to join several shots, or for titles, captions and cuts that the user wants to edit by hand; feed it shots made as above. A film recorded in real time stays uneven, whatever assembles it.
+
+Record in real time when a scene cannot be advanced by hand, and for reviews:
+
 ```sh
 node scripts/record.mjs http://localhost:4173 preview.mp4 --size 1200x800 --seconds 6 --before "click:#start;wait:2" --do "drag:500,400>800,380:2500"
 ```
@@ -55,7 +67,6 @@ node scripts/record.mjs http://localhost:4173 preview.mp4 --size 1200x800 --seco
   ffmpeg -i preview.mp4 -an -c:v libx264 -crf 22 -maxrate 2650k -bufsize 4800k -pix_fmt yuv420p -movflags +faststart small.mp4
   ```
 - Play it muted, inline and only while it is visible. Provide a still picture for reduced motion and for slow lines.
-- If the scene is a function of time, `--draw renderAt` draws each frame alone. The film is then smooth on any computer.
 - Chrome's inner height can shrink once about 20 seconds after it starts, which stretches a film. The script stops with an error when that happens; `--warm 22` waits it out.
 
 Look at start, middle and end of each film yourself:
