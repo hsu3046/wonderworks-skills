@@ -18,13 +18,15 @@ They follow the open [Agent Skills](https://agentskills.io/specification) format
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 22.18 or later. Get this folder, then link it for the agent you use:
+You need [Node.js](https://nodejs.org) 22.18 or later. Get this folder and keep it where it can stay, then link it for the agent you use:
 
 ```bash
+git clone https://github.com/hsu3046/wonderworks-skills.git
+cd wonderworks-skills
 node tools/link.mjs claude codex
 ```
 
-Start a new session afterwards. The command makes links, so an update of this folder is an update of the skills. `node tools/link.mjs --help` shows how to install for one project, how to copy instead, and how to take the links away.
+Start a new session afterwards. The command makes links, so `git pull` in this folder updates the skills. `node tools/link.mjs --help` shows how to install for one project, how to copy instead, and how to take the links away.
 
 Some steps need more, and each skill says so before it begins:
 

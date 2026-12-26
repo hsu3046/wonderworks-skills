@@ -18,13 +18,15 @@
 
 ## 설치
 
-[Node.js](https://nodejs.org) 22.18 이상이 필요합니다. 이 폴더를 받은 뒤, 쓰는 에이전트에 연결합니다.
+[Node.js](https://nodejs.org) 22.18 이상이 필요합니다. 이 폴더를 옮기지 않을 자리에 받은 뒤, 쓰는 에이전트에 연결합니다.
 
 ```bash
+git clone https://github.com/hsu3046/wonderworks-skills.git
+cd wonderworks-skills
 node tools/link.mjs claude codex
 ```
 
-그다음 새 세션을 여세요. 복사가 아니라 연결이라서 이 폴더를 고치면 스킬도 함께 바뀝니다. 프로젝트 하나에만 넣기, 복사하기, 연결 풀기는 `node tools/link.mjs --help`에 있습니다.
+그다음 새 세션을 여세요. 복사가 아니라 연결이라서 이 폴더에서 `git pull`을 하면 스킬도 함께 바뀝니다. 프로젝트 하나에만 넣기, 복사하기, 연결 풀기는 `node tools/link.mjs --help`에 있습니다.
 
 일부 작업에는 다음 프로그램이 더 필요합니다. 스킬이 시작 전에 알려 줍니다.
 
