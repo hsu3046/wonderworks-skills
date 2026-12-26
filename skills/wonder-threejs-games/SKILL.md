@@ -1,6 +1,6 @@
 ---
 name: wonder-threejs-games
-description: Build browser games and walkable spaces with Three.js that feel good to play. Covers the loop, keyboard, mouse and touch controls, camera, walking and running without clips, falling bodies, shooting, waves, balance by simulation, HUD, and testing without a screen. Use when controls feel wrong, feet slide or a game is too hard. Not for modelling, scenery, sound or page layout. (게임 조작, 조준, 캐릭터 걷기, 래그돌, 난이도, 웨이브)
+description: "Build or fix a Three.js game: controls, aiming, camera, walking, falling, shooting, difficulty, HUD. Covers walkable spaces, keyboard, mouse and touch, walking and running without clips, waves, balance by simulation, and playing the finished build without a screen. Use when controls feel wrong, feet slide or a game is too hard or too easy. Not for modelling, scenery, sound or page layout. (게임 조작, 조준, 캐릭터 걷기, 래그돌, 난이도)"
 license: GPL-3.0-only
 compatibility: Scripts need Node 22.18+; play_test.mjs also needs Chrome, Chromium or Edge. The assets are TypeScript without dependencies.
 ---

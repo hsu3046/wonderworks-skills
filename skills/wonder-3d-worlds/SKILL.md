@@ -1,6 +1,6 @@
 ---
 name: wonder-3d-worlds
-description: Builds convincing places for the browser with Blender and Three.js, such as streets, buildings, rooms, gardens, rivers and foggy hills. Covers scale from photographs, modular building, baked light for day and night, surfaces, vegetation, water, fog, visible air and the walk through. Use it when a place must look real or be visited. Not for a single object, a character or game rules. (공간, 건물, 실내, 풍경, 물, 안개)
+description: Build streets, rooms, gardens, rivers and foggy hills that look real in the browser and can be walked. With Blender and Three.js. Covers scale from photographs, modular building, baked light for day and night, surfaces, vegetation, water, fog and visible air. Use it when a place must look real or be visited. Not for a single object, a character or game rules. (공간, 건물, 실내, 풍경, 물, 안개)
 license: GPL-3.0-only
 compatibility: Scripts need Blender (tested with 5.2 LTS); scale_from_photo.py needs only Python 3. Browser modules need three.js with WebGLRenderer (written against 0.186).
 ---

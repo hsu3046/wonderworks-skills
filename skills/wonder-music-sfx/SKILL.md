@@ -1,6 +1,6 @@
 ---
 name: wonder-music-sfx
-description: Make music and sound effects for games, 3D scenes and films — find CC0 recordings, prompt music and effect generators, cut seamless loops, level, compare blind, and mix in Web Audio so sound follows the scene. Use when adding or improving BGM, SFX, ambience or voices, when sound feels fake or a loop clicks, or when its licence matters. Not for player interfaces or playlists. (배경음악, 효과음, BGM, 반복 음악, 효과음 라이선스)
+description: Cut, loop, level, find, generate and mix sound effects, BGM and ambience, even for one small file. For games, 3D scenes and films. Has scripts for clean starts, equal loudness, loops without a seam and blind listening tests, CC0 sources, prompts for generators, licence rules and a Web Audio mixer that follows the scene. Use when sound feels fake, clicks or may not be published. Not for player interfaces. (배경음악, 효과음, 반복 음악, 소리 자르기, 음량 맞추기)
 license: GPL-3.0-only
 compatibility: Scripts need Node 22+ and ffmpeg. Generation is optional and needs an account with a sound service.
 ---

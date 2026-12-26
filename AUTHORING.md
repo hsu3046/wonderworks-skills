@@ -45,7 +45,7 @@ skill-name/
 
 - Frontmatter: `name`, `description`, `license: GPL-3.0-only`, and `compatibility` when a program is required. Nothing else, so that every agent accepts it.
 - `name` equals the folder name. Some agents see only the name before they choose, so it says what the skill does.
-- `description`: at most 450 characters. First what it does, then when to use it, then when not to. End with three to six Korean search words in brackets, because many requests arrive in Korean.
+- `description`: at most 450 characters. The first 100 characters must name the tasks by themselves: with many skills installed, Codex showed only that much of each (seen with 237 skills, December 2026), and then our sound skill was passed over. After that, when to use it and when not to. End with three to six Korean search words in brackets, because many requests arrive in Korean.
 - `SKILL.md` body: at most 900 words. Someone who reads only this file can do an ordinary job well.
 - Each reference: at most 1,000 words, one level below `SKILL.md`. In `SKILL.md`, say for each one **when** to open it.
 - No README, changelog or history inside a skill.

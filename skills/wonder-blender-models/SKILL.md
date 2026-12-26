@@ -1,6 +1,6 @@
 ---
 name: wonder-blender-models
-description: Turn pictures or a raw generated or scanned mesh into a light, textured, rigged GLB for the web with scripted Blender. Covers clean-up, polygon reduction, UV layout, baking, painting from four views, skeleton and weights, near and far levels, vehicles and hard surfaces, crowds, visual checks and Three.js loading. Use for one object or character. Not for paid generation, places or movement code. (블렌더, 3D 모델, 리깅, 베이크, 자동차 모델)
+description: Reduce, bake, paint, rig and pack a 3D model, character or car for the web with scripted Blender. Turns pictures or a raw generated or scanned mesh into a light GLB. Covers clean-up, UV layout, skeleton and weights, near and far levels, hard surfaces, crowds, visual checks and Three.js loading. Use for one object or character. Not for paid generation, places or movement code. (블렌더, 3D 모델, 리깅, 베이크, 자동차 모델)
 license: GPL-3.0-only
 compatibility: Blender 5.2 or later for the Python scripts. pack_glb.mjs needs Node 22+, the npm package meshoptimizer, and sharp or cwebp. No Blender window is needed.
 ---

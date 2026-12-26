@@ -1,6 +1,6 @@
 ---
 name: wonder-motion-graphics
-description: Make a short motion graphics film (5 to 30 seconds, 2D, 3D or both) in code, from idea and beat sheet to style frames, animation, sound, review and MP4 delivery. Use for title sequences, logo stings, kinetic type, product or data films, social clips and seamless loops. Not for editing filmed footage, interactive web pages, AI-generated video, or full music production. [모션 그래픽, 영상 제작, 타이포 애니메이션, 로고 영상, 홍보 영상]
+description: "Make a 5 to 30 second motion graphics film in code: logo sting, title, kinetic type, product clip. In 2D, 3D or both, from idea and beat sheet to style frames, animation, sound, review and MP4 delivery. Also for data films, social clips and seamless loops. Not for editing filmed footage, interactive web pages, AI-generated video, or full music production. (모션 그래픽, 영상 제작, 타이포 애니메이션, 로고 영상, 홍보 영상)"
 license: GPL-3.0-only
 compatibility: Python 3.10+, numpy and ffmpeg; skia-python for 2D drawing, uharfbuzz for kerning; Blender 5.2+ for 3D shots
 ---

@@ -1,6 +1,6 @@
 ---
 name: wonder-tripo-higgsfield
-description: Use paid generation services well for 3D, pictures, music and sound — Tripo Studio and Higgsfield over MCP. Covers connecting, quoting cost, four-view character sheets, upload and download, broken files, rights, and free alternatives. Use when a task needs an image-to-3D model or a generated asset, or mentions Tripo or Higgsfield. Not for cleaning the mesh or mixing sound afterwards. (트리포, 힉스필드, 3D 생성, 크레딧, 4면도)
+description: "Generate 3D models, pictures, music or sound with Tripo Studio or Higgsfield: cost, upload, rights. Covers connecting over MCP, quoting credits, four-view character sheets, download, broken files and free alternatives. Use when a task needs an image-to-3D model or a generated asset. Not for cleaning the mesh or mixing sound afterwards. (트리포, 힉스필드, 3D 생성, 크레딧, 4면도)"
 license: GPL-3.0-only
 compatibility: Generation needs a Tripo Studio or Higgsfield account and an MCP client. The scripts need Node 22+; split_views.mjs also needs ffmpeg.
 ---
