@@ -63,18 +63,21 @@ def band(x, low, high):
 
 
 def mallet(note, seconds=0.9, hard=1.0):
+    """A struck wooden or metal bar: friendly, for steps and small arrivals."""
     f, t = hz(note), _t(seconds)
     y = np.sin(TAU * f * t) * np.exp(-t * (5 + f / 260)) + 0.3 * hard * np.sin(TAU * f * 3.93 * t) * np.exp(-t * 26)
     return shape(y + 0.2 * hard * band(_noise(seconds, 3), 900, 3200) * np.exp(-t * 170), 0.001, 0.05)
 
 
 def bell(note, seconds=2.4, shine=1.0):
+    """A bell that rings on, for a logo or a last word."""
     f, t = hz(note), _t(seconds)
     parts = ((1, 1, 2.0), (2, 0.5 * shine, 3.2), (3.01, 0.3 * shine, 5), (4.17, 0.16 * shine, 7), (6.8, 0.07 * shine, 12))
     return shape(sum(g * np.sin(TAU * f * r * t) * np.exp(-t * d) for r, g, d in parts), 0.001, 0.2)
 
 
 def bass(note, seconds=0.5, open_=900):
+    """A plucked low note. open_: how bright it starts, in hertz."""
     f, t = hz(note), _t(seconds)
     lid = open_ * (0.3 + np.exp(-t * 9))
     return shape(sum(np.sin(TAU * f * n * t) / n / np.sqrt(1 + (f * n / lid) ** 4) for n in range(1, 24)), 0.003, 0.04)
@@ -94,6 +97,7 @@ def pad(notes, seconds, attack=0.8, release=1.2, bright=0.3, seed=5):
 
 
 def kick(seconds=0.36, low=46, high=170):
+    """A drum for a pulse."""
     t = _t(seconds)
     y = np.sin(TAU * np.cumsum(low + (high - low) * np.exp(-t * 34)) / SR) * np.exp(-t * 9)
     return shape(y + 0.3 * band(_noise(seconds, 5), 2000, 9000) * np.exp(-t * 400), 0.0005, 0.03)
@@ -108,6 +112,7 @@ def thud(seconds=0.9, low=48, high=120, dirt=0.5, seed=6):
 
 
 def tick(freq=2400, seconds=0.04, seed=10):
+    """A tiny click, for counting and letters."""
     t = _t(seconds)
     return shape((np.sin(TAU * freq * t) + 0.4 * band(_noise(seconds, seed), 3000, 14000)) * np.exp(-t * 180), 0.0004, 0.008)
 
@@ -174,6 +179,8 @@ def limit(x, ceiling=-1.5):
 
 
 class Mix:
+    """Places sounds on the time line of the film and levels the whole."""
+
     def __init__(self, seconds, room=1.4, dark=5000, tail=4.0):
         """room: seconds of reverberation. dark: its highest frequency."""
         self.size, self.space = round(seconds * SR), (room, dark)
@@ -209,6 +216,7 @@ class Mix:
 
 
 def save(path, x):
+    """Write a WAV file."""
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)

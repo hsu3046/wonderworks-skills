@@ -11,7 +11,7 @@ A film in code is a function of time: the same second always gives the same pict
 
 ## Work in this order
 
-1. **Agree on the job.** What should a viewer think at the end? Where does it play (shape, sound on or off)? Which words, logo, colors and length are fixed? If nobody answers, write down your assumptions and go on.
+1. **Agree on the job.** What should a viewer think at the end? Where does it play (shape, sound on or off)? Which words, logo, colors and length are fixed? If nobody answers, write down assumptions.
 2. **Find one idea** and say it as one sentence about something that *happens*: "a little 1 drops on 9,999 and is carried from column to column". A list of features is not an idea.
 3. **Write a beat sheet** on a tempo whose beat is a whole number of frames (at 60 fps: 90, 100, 120, 150 BPM; at 24 fps: 80, 90, 96, 120). For each beat: what moves, what is heard, which words. Something happens in the first second; the point lands about two thirds in; the end holds.
 4. **Choose the medium** with the table below.
@@ -25,19 +25,20 @@ A film in code is a function of time: the same second always gives the same pict
 
 | The film lives on | Use | Why |
 | --- | --- | --- |
-| Letters, flat shapes, numbers, diagrams | `film.py`, draw on a canvas | Sharp and fast: about 0.1 s a finished 1080p frame |
+| Letters, flat shapes, numbers, diagrams | `film.py`, draw on a canvas | 0.1 s a finished 1080p frame, 0.4 s with many blurs |
 | Shapes a formula can describe, liquid, patterns, endless space | `blender_gl_film.py`, shader shot | Real light, blur and depth from about 40 lines |
 | Meshes, 3D letters, imported models | `blender_gl_film.py`, scene shot in EEVEE | Ordinary Blender scenes, no shader |
 | Glass, light through materials | the same with `--engine CYCLES` | Honest light, slower; test few samples first |
 | Faces, hands, acting, real places | filmed or generated footage | Code does these badly; add words and graphics on top |
 
-Mix freely: write 3D shots as numbered pictures, then place letters, flat graphics and sound over them in `film.py`.
+Mix freely: write 3D shots as numbered pictures, then add letters, graphics and sound in `film.py`.
 
 ## Commands
 
-Paths start in this skill's folder. Copy `assets/example_film.py` to your own project and replace what it draws.
+Paths start in this skill's folder. Copy `assets/example_film.py` to your project and replace what it draws. A master takes minutes: run it in the background.
 
 ```
+python scripts/film.py --tools                                     # all functions for picture and sound
 python scripts/film.py my_film.py --even 12 --sheet look.png        # look at moments
 python scripts/film.py my_film.py --animatic draft.mp4              # timing, with sound
 python scripts/film.py my_film.py --out master.mov
@@ -46,7 +47,7 @@ python scripts/deliver.py master.mov --out delivery --poster 6 --preview --lufs 
 blender --background --factory-startup --python scripts/blender_gl_film.py -- --shot assets/example_shot.py --out frames
 ```
 
-`film_sound.py` holds the instruments. Every script explains itself with `--help`. Nothing is installed for you: ask before you install packages.
+`film_sound.py --demo demo.wav` plays every instrument. Read `--help` and `--tools`, not the code. Ask before installing packages.
 
 ## Rules that decide the quality
 
@@ -62,7 +63,7 @@ blender --background --factory-startup --python scripts/blender_gl_film.py -- --
 
 ## Look at it
 
-Open the contact sheet. Does it tell the story? Do two pictures look the same? Is anything cut off, hidden, or the color of its ground? Then look at `--strip` around every hit and change: faults that last one frame hide between the pictures of a sheet. Scripts measure defects, not quality, and you cannot hear: ask a person to listen before the film goes out.
+Open the contact sheet. Does it tell the story? Do two pictures look the same? Is anything cut off, hidden, or the color of its ground? Then look at `--strip` around every hit and change: one-frame faults hide between the pictures. Scripts measure defects, not quality, and you cannot hear: ask a person to listen before the film goes out.
 
 ## References
 

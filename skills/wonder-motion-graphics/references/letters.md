@@ -2,7 +2,7 @@
 
 ## Outlines, not text boxes
 
-`k.layout()` gives each letter as its own outline with its place on the line, so that letters can fall, turn and be cut. `c.text()` draws the same outlines in one go. Positions come from the font's own kerning through uharfbuzz; without that package "AV" and "To" stand visibly apart (a fifth too wide in one heavy condensed face we measured), and Arabic, Indic and Thai come out wrong.
+`k.layout()` gives each letter as its own outline with its place on the line, so that letters can fall, turn and be cut. `c.text()` draws the same outlines in one go. `k.bend(outline, move)` changes the shape itself: `move(x, y)` gives each point its new place, so letters can swell, melt or be pressed flat. Positions come from the font's own kerning through uharfbuzz; without that package "AV" and "To" stand visibly apart (a fifth too wide in one heavy condensed face we measured), and Arabic, Indic and Thai come out wrong.
 
 - **Center by ink, not by advance.** A 1 or a J has unequal space on its sides. `k.ink()` returns the visible box.
 - **Large type is set tighter:** tracking −0.01 to −0.03 above a tenth of the frame's height, 0 for text, +0.05 to +0.12 for small capitals.

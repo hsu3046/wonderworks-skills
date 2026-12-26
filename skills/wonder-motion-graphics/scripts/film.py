@@ -23,6 +23,7 @@ A film is one Python file. The kit loads it, draws every frame and pipes the pic
 Instead of draw(c, t) a film may define frame(t) and return an array (H, W, 3), uint8 or 0..1 floats.
 Then any library, or none, can make the picture, and skia-python is not needed.
 
+    python film.py --tools                                          every function for pictures and sound, in one list
     python film.py my_film.py --stills 0,1.5,3 --sheet look.png     chosen moments
     python film.py my_film.py --even 12 --sheet look.png            moments spread over the film
     python film.py my_film.py --animatic draft.mp4                  half size, no blur, with sound
@@ -37,6 +38,7 @@ Tested with Python 3.14, numpy 2.5, skia-python 144, uharfbuzz 0.57, ffmpeg 8.0 
 import argparse
 import functools
 import importlib.util
+import inspect
 import math
 import os
 import subprocess as sp
@@ -70,6 +72,7 @@ TAU = 2 * math.pi
 
 
 def clamp(x, low=0.0, high=1.0):
+    """Keep a number between low and high."""
     return min(high, max(low, x))
 
 
@@ -91,7 +94,7 @@ EASES = {
 
 
 def ramp(t, start, end, ease="inout"):
-    """0 before start, 1 after end, eased between."""
+    """0 before start, 1 after end, eased between: line, in, out, inout, snap, back, windup, hold."""
     return EASES[ease](clamp((t - start) / (end - start))) if end > start else float(t >= start)
 
 
@@ -180,10 +183,12 @@ def linear(a, b, *stops):
 
 
 def radial(center, radius, *stops):
+    """Gradient from the center outwards. Gradients take the place of a color."""
     return skia.GradientShader.MakeRadial(skia.Point(*center), radius, [_int(*s[1:]) for s in stops], [s[0] for s in stops])
 
 
 def poly(points, close=True):
+    """Path with straight sides through the points."""
     p = skia.Path()
     p.moveTo(*points[0])
     for q in points[1:]:
@@ -207,12 +212,14 @@ def curve(points, close=False):
 
 
 def box(x, y, w, h, r=0):
+    """Path of a rectangle, with corners of radius r."""
     p = skia.Path()
     p.addRoundRect(skia.Rect.MakeXYWH(x, y, w, h), r, r)
     return p
 
 
 def disc(x, y, r):
+    """Path of a circle."""
     p = skia.Path()
     p.addCircle(x, y, r)
     return p
@@ -232,6 +239,24 @@ def trim(path, start, end):
         if b > a:
             meter.getSegment(a, b, out, True)
         done += size
+        if not meter.nextContour():
+            return out
+
+
+def bend(path, move, step=4.0):
+    """Change the outline itself: move(x, y) gives the new place of each point. For letters that swell, melt or are pressed.
+
+    Points stand about step units apart, so use a smaller step for small letters. y grows downwards and the baseline is 0:
+        swell = lambda x, y: (x * (1 + 0.3 * p * math.sin(math.pi * min(1, -y / tall))), y)
+    """
+    out, meter = skia.Path(), skia.PathMeasure(path, False, 1.0)
+    out.setFillType(path.getFillType())
+    while True:
+        size, closed = meter.getLength(), meter.isClosed()
+        if size > 0:
+            n = max(3, math.ceil(size / step))
+            places = [meter.getPosTan(size * i / n)[0] for i in range(n if closed else n + 1)]
+            out.addPath(poly([move(q.x(), q.y()) for q in places], closed))
         if not meter.nextContour():
             return out
 
@@ -375,21 +400,25 @@ class Canvas:
         return p
 
     def clear(self, color):
+        """Fill the picture. First line of most draw() functions."""
         self.sk.clear(_int(color))
 
     def path(self, path, color, alpha=1.0, **how):
-        """how: stroke=width, cap='round'|'butt', blur=radius, mode='multiply'..."""
+        """Fill or stroke a path. how: stroke=width, cap='round'|'butt', blur=radius, mode='multiply'|'screen'|'plus'|'overlay'."""
         if alpha > 0:
             self.sk.drawPath(path, self._paint(color, alpha, **how))
 
     def rect(self, x, y, w, h, color, alpha=1.0, r=0, **how):
+        """Rectangle from its top left corner. how: as in path."""
         self.path(box(x, y, w, h, r), color, alpha, **how)
 
     def circle(self, x, y, r, color, alpha=1.0, **how):
+        """Circle around x, y."""
         if r > 0:
             self.path(disc(x, y, r), color, alpha, **how)
 
     def line(self, points, color, width, alpha=1.0, **how):
+        """Straight pieces through the points."""
         self.path(poly(points, False), color, alpha, stroke=width, **how)
 
     def text(self, words, x, y, size, font, color, alpha=1.0, align=0.0, tracking=0.0, **how):
@@ -417,7 +446,7 @@ class Canvas:
 
     @contextmanager
     def at(self, x=0.0, y=0.0, turn=0.0, scale=1.0, skew=0.0):
-        """Draw with (x, y) as the origin. turn in degrees; scale a number or (sx, sy)."""
+        """with c.at(x, y, turn=10): draw with (x, y) as the origin. turn in degrees; scale a number or (sx, sy)."""
         self.sk.save()
         self.sk.translate(x, y)
         if turn:
@@ -433,6 +462,7 @@ class Canvas:
 
     @contextmanager
     def clip(self, path):
+        """with c.clip(path): nothing is drawn outside the path."""
         self.sk.save()
         self.sk.clipPath(path, True)
         try:
@@ -442,7 +472,7 @@ class Canvas:
 
     @contextmanager
     def layer(self, alpha=1.0, blur=0, mode=None):
-        """Draw things together, then fade, blur or blend them as one picture."""
+        """with c.layer(alpha=0.5): draw things together, then fade, blur or blend them as one picture."""
         self.sk.saveLayer(None, self._paint((0, 0, 0), alpha, blur=blur, mode=mode))
         try:
             yield self
@@ -612,9 +642,34 @@ def soundtrack(film, start=0.0, end=None):
     return x[round(start * SR):round((end or film.seconds) * SR)]
 
 
+def tools():
+    """Print every function that a film can use, from the code itself, so the list is never out of date."""
+    import film_sound
+    hidden = {"Film", "frames", "encode", "soundtrack", "tools", "main", "limit"}
+
+    def show(name, thing, before="  "):
+        words = (inspect.cleandoc(thing.__doc__ or "").splitlines() or [""])[0]
+        form = str(inspect.signature(thing)).replace("(self, ", "(").replace("(self)", "()")
+        print(f"{before}{name}{form}" + (f"\n{before}    {words}" if words else ""))
+        if inspect.isclass(thing):
+            for part, inner in vars(thing).items():
+                if inspect.isfunction(inner) and not part.startswith("_"):
+                    show(f".{part}", inner, before + "    ")
+
+    for title, kit in (("Pictures: import film as k", sys.modules[__name__]), ("Sound: import film_sound as s", film_sound)):
+        print(title)
+        for name, thing in vars(kit).items():
+            ours = inspect.isfunction(thing) or inspect.isclass(thing) and "__init__" in vars(thing)
+            if ours and thing.__module__ == kit.__name__ and not name.startswith("_") and name not in hidden:
+                show(name, thing)
+        print()
+    print("k.EASES:", ", ".join(EASES))
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("film", help="the Python file of the film")
+    a.add_argument("film", nargs="?", help="the Python file of the film")
+    a.add_argument("--tools", action="store_true", help="list every function for pictures and sound")
     a.add_argument("--stills", help="seconds to show, such as 0,1.5,3")
     a.add_argument("--even", type=int, help="show this many moments spread over the film")
     a.add_argument("--sheet", help="picture file for --stills and --even (default: sheet.png beside the film)")
@@ -627,6 +682,10 @@ def main():
     a.add_argument("--scale", type=float, default=1.0)
     a.add_argument("--samples", type=int, help="override the sub-frames of the film")
     a = a.parse_args()
+    if a.tools:
+        return tools()
+    if not a.film:
+        raise SystemExit("Which film? Give its Python file, or --tools for the list of functions (see --help)")
     if np is None:
         raise SystemExit("film.py needs numpy: python -m pip install numpy")
     if not Path(a.film).is_file():

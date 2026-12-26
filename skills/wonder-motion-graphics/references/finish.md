@@ -36,7 +36,7 @@ For wide video leave 5 % on each side. For full-screen vertical video the app co
 
 | Use | File |
 | --- | --- |
-| Master, archive, further editing | `film.py --out x.mov`: ProRes 422 HQ, PCM. Large: 114 MB for 7.5 s at 1080p60 |
+| Master, archive, further editing | `film.py --out x.mov`: ProRes 422 HQ, PCM. Large: 114 MB for 7.5 s of flat color at 1080p60, 289 MB for 5 s with light grain |
 | Web, most feeds | H.264, yuv420p, bt709 tags, AAC, index at the front: `-web.mp4` |
 | Apple devices, smaller size | `--hevc`, tagged hvc1; keep H.264 beside it |
 | Background of a page, card | `--preview`: silent, about 300,000 pixels, 30 fps |
