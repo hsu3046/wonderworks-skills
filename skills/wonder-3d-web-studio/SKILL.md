@@ -49,13 +49,15 @@ node scripts/shot.mjs http://localhost:5173 out/ --sizes 1280x720,390x844 --do "
 
 It photographs every size and lists errors, blank pictures, overflow, unnamed and tiny buttons. **Open the pictures and look.** Then compare with the reference side by side and name three differences, largest first. Repair these three, take new pictures, and repeat until the largest difference is a matter of taste. Details: [art-direction.md](references/art-direction.md).
 
+You stop seeing your own work. Before the user sees it, give a fresh agent only the brief and the pictures, repair the worst fault it finds, and keep the new version only if it wins against the old one unlabelled. Two rounds at most. The request to copy is in [review.md](references/review.md).
+
 Check motion in a film, not in single pictures: feet that slide, objects that pop up, flicker.
 
 ```sh
 node scripts/record.mjs http://localhost:5173 look.mp4 --seconds 8 --before "click:#start;wait:1"
 ```
 
-That films in real time, which is right for finding faults. Draw a film for others one frame at a time, at 60 fps: `--draw`, explained in [check-and-film.md](references/check-and-film.md).
+That films in real time, which is right for finding faults. Draw a film for others one frame at a time, at 60 fps: `--draw`, with `--blur` for fast motion and `--still` for one picture, explained in [check-and-film.md](references/check-and-film.md).
 
 ## 4. Measure instead of guessing
 

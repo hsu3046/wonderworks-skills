@@ -19,6 +19,8 @@ Sound is where a scene that looks good still feels false. In our blind test an e
 | Long bed: rain, waterfall, crowd, room | Recording or generated, made endless |
 | Music | One generated or composed piece, cut into parts that loop |
 
+**To generate an effect in Codex, use the Sound plugin first**: `$audiogen:generate-audio`. It is part of paid ChatGPT plans, within their usage limits. Other agents do not have it, and it may be missing: then use the service the user pays for. How to ask: [sound-effects.md](references/sound-effects.md).
+
 **Before anything else ask where the files will be published.** In a public repository or web page anybody can download the file by itself, and many licences forbid exactly that. The table in [sources-and-rights.md](references/sources-and-rights.md) decides what you may use. Generation costs money: quote it and get a yes first.
 
 ## Order of work
@@ -40,8 +42,11 @@ Sound is where a scene that looks good still feels false. In our blind test an e
    ```sh
    node scripts/listening_test.mjs test.json out/
    ```
-   You cannot hear. Give the page to the user and wait for their choice. If nobody listened, say so in your report instead of calling a sound good.
-6. **Mix it into the scene** with [assets/sound.ts](assets/sound.ts), a mixer without packages. Read [mixing.md](references/mixing.md).
+   You cannot hear. Give the page to the user and wait for their choice. A fresh agent cannot hear either: it can check times, licences and pictures. If nobody listened, say so in your report instead of calling a sound good.
+6. **Mix it into the scene** with [assets/sound.ts](assets/sound.ts), a mixer without packages. Read [mixing.md](references/mixing.md). For a film, look where sounds start against its moments:
+   ```sh
+   node scripts/measure_audio.mjs mix.wav --picture mix.png --marks 0.5,1.25
+   ```
 7. **Write down the origin** of every file, with a notice from the rights page.
 
 The scripts are tools: read their `--help`, not their code. They also cover loops without an introduction, stereo, WAV, and beds made from less than a second. Prefer them to new code: the joins, fades and levels come from finished works.
@@ -52,6 +57,7 @@ The scripts are tools: read their `--help`, not their code. They also cover loop
 - **Never the same twice.** Vary speed by 3% and level by 10% on each play, and do not repeat a version back to back.
 - **Equal peaks are not equal loudness.** Four landings with the same peak differed by 6 LU. Compare the loudest 0.4 seconds; `--variants` names a level that all can reach.
 - **Sound starts silent.** Browsers block audio before a click, and people dislike surprises. Offer a visible button and download recordings only after it is pressed.
+- **The important sound gets room.** Let the music step back for a moment (`duck`) instead of raising the effect.
 - **A missing file must not stop the scene.** Keep a sound made in code as a stand-in.
 - **AAC (`.m4a`) for anything that repeats.** MP3 gets about 40 ms of silence in some browsers.
 - **The scene sets the level**, frame by frame, from speed, distance and contact. Trigger hits on a change of state, never on “is on the ground”.

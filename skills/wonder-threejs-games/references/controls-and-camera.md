@@ -38,7 +38,17 @@ Changing direction starts the curve again. When zoomed in, pass `zoom` to `look`
 | holding fire stops when another key goes down | relied on the repeat of the system | asks `held`, the rules repeat |
 | a quick jump press is lost | pressed and released between steps | kept until the next step |
 | jump pressed just before landing is ignored | no buffer | `pressed('jump', 0.14)` looks back 0.14 s |
+| jump pressed just after the edge is ignored | the rules ask only “on the ground?” | yours to add, see below |
 | page scrolls, typing a name moves the player | no `preventDefault`, or it is everywhere | only for bound keys, never in text fields |
+
+People press at the edge as they see it, and that is a moment too late. Let a jump count for 0.08–0.12 s after the ground has ended (rule of thumb). Ask for the ground first, because `pressed` uses the press up, and close the window with the jump, or one press jumps twice:
+
+```ts
+s.air = grounded ? 0 : s.air + dt;                 // seconds without ground
+if (s.air <= 0.1 && intents.pressed('jump', 0.14)) { s.air = Infinity; s.rise = JUMP; }
+```
+
+On the first step after a jump the feet may still touch: count as grounded only while `rise <= 0`.
 
 Shift **toggles** running. Holding it through a long walk tires the hand; offer holding as a setting. Say on screen which one is on, for a second.
 

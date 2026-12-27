@@ -6,9 +6,10 @@
 
     def sound():
         m = s.Mix(SECONDS)
-        m.add(s.pad(["A2", "E3", "B3"], 5), at=0, db=-20, room=-6)      # a bed
+        m.add(s.pad(["A2", "E3", "B3"], 5), at=0, db=-20, room=-6, bed=True)
         m.add(s.whoosh(0.5, 300, 4000, peak=0.8), at=1.5 - 0.4)         # its peak lands on 1.5 s
         m.add(s.thud(), at=1.5, db=-4)                                  # a hit on the cut
+        m.duck(1.5)                                                     # the bed steps back for it
         m.add(s.mallet("E5"), at=2.0, db=-10, pan=0.3, room=-8)
         return m.out(lufs=-16)
 
@@ -186,9 +187,12 @@ class Mix:
         self.size, self.space = round(seconds * SR), (room, dark)
         self.dry = np.zeros((self.size + round(tail * SR), 2))
         self.wet = np.zeros_like(self.dry)
+        self.bed, self.bed_wet, self.ducks = np.zeros_like(self.dry), np.zeros_like(self.dry), []
 
-    def add(self, x, at, db=0.0, pan=0.0, room=None):
-        """Place a sound at a second of the film. pan -1..1, room: level of the reverberation in dB."""
+    def add(self, x, at, db=0.0, pan=0.0, room=None, bed=False):
+        """Place a sound at a second of the film. pan -1..1, room: level of the reverberation in dB.
+        bed: music and ambience, which step back at every duck()."""
+        dry, wet = (self.bed, self.bed_wet) if bed else (self.dry, self.wet)
         if x.ndim == 1:
             angle = (pan + 1) * np.pi / 4
             x = x[:, None] * np.array([np.cos(angle), np.sin(angle)]) * 2 ** 0.5
@@ -196,13 +200,30 @@ class Mix:
         x = x[max(0, -start):] * 10 ** (db / 20)
         start = max(0, start)
         x = x[: max(0, len(self.dry) - start)]
-        self.dry[start:start + len(x)] += x
+        dry[start:start + len(x)] += x
         if room is not None:
-            self.wet[start:start + len(x)] += x * 10 ** (room / 20)
+            wet[start:start + len(x)] += x * 10 ** (room / 20)
+
+    def duck(self, at, db=-8.0, hold=0.1, back=0.2, lead=0.03):
+        """Make room for an important sound: all beds are down by db at this second, stay so for hold seconds,
+        and are back after another back seconds. A lower bed is heard as a stronger hit."""
+        self.ducks.append((at, db, hold, back, lead))
+
+    def _step_back(self, loop):
+        """The level of the beds over time. In a loop a duck near one end reaches over to the other."""
+        t, down = np.arange(len(self.bed)) / SR, np.zeros(len(self.bed))
+        for at, db, hold, back, lead in self.ducks:
+            for turn in (-1, 0, 1) if loop else (0,):
+                a = at + turn * self.size / SR
+                part = np.interp(t, [a - lead, a, a + hold, a + hold + back], [0, 1, 1, 0])
+                down = np.minimum(down, db * (0.5 - 0.5 * np.cos(np.pi * part)))
+        return 10 ** (down / 20)[:, None]
 
     def out(self, lufs=-16.0, ceiling=-1.5, loop=False, end=0.05):
         """The finished mix. loop: what rings past the end is heard again at the start, so there is no seam."""
-        x = self.dry + (_through(self.wet, _room(*self.space)) if self.wet.any() else 0)
+        level = self._step_back(loop)
+        dry, wet = self.dry + self.bed * level, self.wet + self.bed_wet * level
+        x = dry + (_through(wet, _room(*self.space)) if wet.any() else 0)
         y = x[: self.size].copy()
         if loop:
             for i in range(self.size, len(x), self.size):

@@ -41,6 +41,7 @@ The function you return is called once a frame with the state now and in the las
 | `burst` | One hit of filtered noise: step, splash, crunch |
 | `track` | Music in parts, changed on bar lines |
 | `muffle` | Everything through a low-pass: under water, pause menu |
+| `duck` | Music steps back at once to 40% and returns within a second |
 
 ## Why it is built this way
 
@@ -56,6 +57,7 @@ The function you return is called once a frame with the state now and in the las
 - Impact: level follows the speed at contact, not a constant. Below a threshold play nothing.
 - Speed: change a bed by 10–15% in pitch, not more, and lay a quiet noise layer over it for the rush.
 - Steps: take the moment from the animation, when the foot is planted, not from a timer.
+- Important moment: call `duck()` together with its sound. Two or three kinds of event deserve it. On every step or shot the music only seems to pump.
 - Crowds and rain: vary slowly at random within 2 dB, so that a loop is not recognised.
 
 ## Compare before and after

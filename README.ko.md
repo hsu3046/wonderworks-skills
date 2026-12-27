@@ -36,7 +36,7 @@ node tools/link.mjs claude codex
 | 화면 촬영, 속도 측정, 녹화 | Chrome 또는 Chromium |
 | 모델, 미리 계산한 빛, 영상의 3D 장면 | [Blender](https://www.blender.org) 5.2 이상 |
 | 모션 그래픽 영상 | Python 3.10 이상, numpy, skia-python |
-| 모델·그림·소리 생성 | Tripo 또는 힉스필드 계정. 선택 사항이며 크레딧이 듭니다 |
+| 모델·그림·소리 생성 | Tripo 또는 힉스필드 계정. 선택 사항이며 크레딧이 듭니다. Codex에서는 유료 ChatGPT 요금제의 Sound 플러그인으로 효과음을 먼저 만듭니다 |
 
 모든 스킬에 유료 서비스 없이 하는 방법도 있습니다.
 

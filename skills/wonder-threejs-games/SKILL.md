@@ -77,10 +77,10 @@ Both explain themselves with `--help`. A first `steps.json`:
 
 - Starts, pauses, resumes, ends and restarts three times in a row without a reload.
 - Same seed, same input, same result.
-- Weak, usual and strong simulated players end in clearly different stages, with no wall.
+- Weak, usual and strong simulated players end in clearly different stages, with no wall. A flawless one is not lost early.
 - No frame over 50 ms while the most enemies are on screen, no error in the report.
 - Works with keyboard only, and with two thumbs.
-- Somebody who did not build it has played it. Ask what they tried to do, not whether they liked it.
+- Somebody who did not build it has played it. Ask what they tried to do, not whether they liked it. Before that, give a fresh agent only the goal of the game and the pictures of `play_test.mjs`: does it know what to do, and what kills the player? Repair the worst true fault, two rounds at most. It cannot tell whether play feels good.
 
 ## Neighbours, if installed
 

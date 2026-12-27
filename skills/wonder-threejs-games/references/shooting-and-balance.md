@@ -77,6 +77,10 @@ Reading the warnings:
 | Flat | difficulty does not rise | the change of the wave has no effect |
 | Skill does not matter | levels end alike | luck or a timer decides |
 | Impossible | nobody passes a stage | an error in the rules, usually |
+| No way out | even the flawless bot is lost early | watch that seed; leave a gap, a warning or time |
+| Choices do not matter | random keys do as well as a beginner | make a good decision pay |
+
+The last two need `probes`: a bot without mistakes and one that presses anything. No person plays like the first, so its losses are the fault of the rules, or of its plan.
 
 Change one number at a time, with `--sweep`, and keep the seed, so that differences come from the number and not from the dice. The script notes when a name changes nothing.
 

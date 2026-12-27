@@ -9,6 +9,21 @@ In English, one event only, in this order:
 3. where the microphone is: `close microphone, dry`
 4. what must not be there, in the separate negative field: `music, voice, reverb`
 
+## In Codex: the Sound plugin first
+
+Call the skill `$audiogen:generate-audio` and follow its own instructions. Checked in December 2026: included in paid ChatGPT plans within their usage limits, no public API, up to 180 seconds a clip in steps of 0.1. It makes no songs, imitates no artists and takes no audio as input. We have read its guide but not yet compared it by ear with the models below, so put it in the listening test.
+
+- Describe what is touched, how hard, how far away and in which room, as above. There is no separate field for exclusions: write “no music, no voice, no reverb” at the end.
+- Several sounds in one clip can be given their own times. For a game ask for one event in each clip; it is easier to cut.
+- The same words with another `seed` give a close variant. Use that for the three or four versions of a hit.
+- For a bed, say that it should repeat without a seam, and still cut it with `cut_audio.mjs bed`.
+- One clip at a time. If the answer is unclear, look the task up; never send it again blindly. If a request is blocked, do not reword it to get round the block.
+- Measure every file. One developer reports peaks between −49 and −3 dB from the same tool ([source](https://github.com/eerovil/ai-pelit/issues/736)).
+
+If the plugin is missing, say so once and go on with the next source. Do not install or sign in for the user.
+
+## Examples
+
 Prompts that worked, all with `mirelo_text_to_sfx_2`, format `wav`:
 
 | Sound | Seconds × versions | Prompt | Negative |

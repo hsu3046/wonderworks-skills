@@ -82,6 +82,8 @@ export interface Mixer {
   burst(hit: Burst): void;
   /** Dull everything, as under water or behind a wall. */
   muffle(hz: number): void;
+  /** Music steps back for something important: at once to `to`, there for `hold` seconds, then up again within `back`. */
+  duck(options?: {to?: number; hold?: number; back?: number}): void;
 }
 
 /** Called once a frame with this frame, the one before it and the seconds between them. Keep each state a new object. */
@@ -210,7 +212,7 @@ function createTrack(context: BaseAudioContext, output: AudioNode, url: string):
 
 function createMixer(context: BaseAudioContext, output: AudioNode, room: number) {
   const lid = context.createBiquadFilter(), floor = context.createBiquadFilter();
-  const layers = context.createGain(), hits = context.createGain(), music = context.createGain();
+  const layers = context.createGain(), hits = context.createGain(), music = context.createGain(), aside = context.createGain();
   lid.type = 'lowpass';
   lid.frequency.value = CLEAR;
   // Pink noise holds most of its power below what small speakers can play. Left in, it only
@@ -221,7 +223,7 @@ function createMixer(context: BaseAudioContext, output: AudioNode, room: number)
   layers.connect(floor).connect(lid);
   hits.connect(lid);
   music.gain.value = 0;
-  music.connect(lid);
+  music.connect(aside).connect(lid);
   lid.connect(output);
   const noise = pinkNoise(context);
   let echo: ConvolverNode | undefined;
@@ -347,6 +349,13 @@ function createMixer(context: BaseAudioContext, output: AudioNode, room: number)
       envelope(hit, start, source, shape);
     },
     muffle: glide(context, lid.frequency),
+    duck({to = .4, hold = .2, back = .35} = {}) {
+      const now = context.currentTime, {gain} = aside;
+      // A second one that comes early goes on from wherever the first has got to.
+      gain.cancelScheduledValues(now);
+      gain.setTargetAtTime(to, now, .01);
+      gain.setTargetAtTime(1, now + hold, back / 3);
+    },
   };
   const beds = [glide(context, layers.gain), glide(context, music.gain)];
   return {mixer, layers: (level: number, ease?: number) => { for (const bed of beds) bed(level, ease); }};

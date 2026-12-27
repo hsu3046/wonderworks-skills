@@ -6,6 +6,8 @@
     python review_film.py film.mp4 --cuts 2,4.5 --hits 1,1.5,2          planned hard changes, moments that must sound
     python review_film.py film.mp4 --strip 4.5 --sheet cut.png          twelve neighboring frames around 4.5 s
     python review_film.py film.mp4 --loop                               also judge the seam between last and first frame
+    python review_film.py film.mp4 --hits 1,1.5 --sound-sheet snd.png   see where sounds start: time to the right, low
+                                                                        at the bottom, lines at hits (blue) and cuts (white)
 
 Every line starts with ok, look (compare it with your plan) or PROBLEM. Nothing is changed in the film.
 The flash count follows WCAG 2.2 "three flashes" as a screening aid. It is not a certified test: for broadcast or a
@@ -230,6 +232,32 @@ def sound_report(path, say, hits, loop):
             say("ok" if -0.03 <= off <= 0.05 else "look", f"hit at {t:.3f} s: the sound starts {off * 1000:+.0f} ms from it (rise {part.max():.0f} dB)")
 
 
+def sound_sheet(path, target, length, hits, cuts, row=8.0, width=1600, height=300):
+    """Time against pitch in rows of eight seconds. A sound belongs on its line or a hair to the right of it."""
+    rows = max(1, int(np.ceil(length / row - 0.01)))
+    span = length if rows == 1 else row
+    look = f"apad,atrim=0:{rows * span:.4f},asetpts=N/SR/TB"
+    sheet = np.full((rows * (height + 30), width, 3), 48, "u1")
+    for r in range(rows):
+        raw = tool("ffmpeg", "-v", "error", "-i", str(path), "-lavfi", f"[0:a:0]{look},atrim={r * span:.4f}:{(r + 1) * span:.4f},asetpts=N/SR/TB,"
+                   f"showspectrumpic=s={width}x{height}:legend=0:scale=log:fscale=log:start=40:stop=16000:drange=70:color=intensity",
+                   "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-").stdout
+        top = r * (height + 30) + 20
+        sheet[top:top + height] = np.frombuffer(raw, "u1").reshape(height, width, 3)
+        for times, color in ((cuts, (255, 255, 255)), (hits, (0, 220, 255))):
+            for t in times:
+                k = round((t - r * span) / span * width)
+                if 0 <= k < width and t < (r + 1) * span:
+                    sheet[top:top + height, k] = sheet[top:top + height, k] // 2 + np.array(color, "u1") // 2
+                    sheet[top - 20:top, k] = color
+                    _label(sheet[top - 18:top - 2, k + 2:], f"{t:.2f}", 2)
+        for t in range(int(np.ceil(r * span)), int((r + 1) * span) + 1):   # seconds
+            k = min(width - 2, round((t - r * span) / span * width))
+            sheet[top + height:top + height + (10 if t % 5 == 0 else 5), k:k + 2] = 255
+    write_picture(target, sheet)
+    print(f"sound   {rows} rows of {span:g} s on {target}, {span / width * 1000:.1f} ms for each pixel. Look for starts to the left of a line.")
+
+
 # Report ------------------------------------------------------------------------------------------------
 
 
@@ -244,6 +272,7 @@ def main():
     a.add_argument("--width", type=int, default=480)
     a.add_argument("--cuts", default="", help="seconds with a planned hard change")
     a.add_argument("--hits", default="", help="seconds that must be heard")
+    a.add_argument("--sound-sheet", type=Path, help="draw the sound with lines at --hits and --cuts (.png)")
     a.add_argument("--loop", action="store_true", help="the film plays in a loop")
     a.add_argument("--json", type=Path, help="also write the findings as JSON")
     a = a.parse_args()
@@ -335,6 +364,8 @@ def main():
 
     if audio:
         sound_report(a.film, say, seconds(a.hits), a.loop)
+        if a.sound_sheet:
+            sound_sheet(a.film, a.sound_sheet, n / fps, seconds(a.hits), planned)
 
     if a.sheet:
         if a.strip is not None:

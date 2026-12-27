@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only — © 2026 AIB Inc.
 // Rules of a small wave game, as an example of the shape that is easy to test: no page, no Three.js, no Math.random.
 // One state object, one `step`, and a list of events for the picture and the sound to answer.
-// The last four exports let scripts/balance.mjs play it thousands of times:
+// The last five exports let scripts/balance.mjs play it thousands of times:
 //   node scripts/balance.mjs assets/example-rules.ts
 
 export interface Input {
@@ -235,9 +235,20 @@ export const skills = [
   { name: 'good', notice: 0.2, turn: 4.2, miss: 0.018, retreat: 4 },
 ];
 type Skill = (typeof skills)[number];
+/** Nobody plays like these two. The first shows whether the rules are fair, the second whether playing well is worth anything. */
+export const probes = {
+  flawless: { name: 'flawless', notice: 0, turn: 40, miss: 0, retreat: 4 },
+  random: { name: 'random', notice: 0, turn: 0, miss: 0, retreat: 0 },
+};
 
 /** Plays like a person of that skill. `memory` is an empty object at the start of each game. */
 export function bot(s: State, skill: Skill, random: () => number, memory: { id?: number; wait?: number; off?: number; at?: number }, dt: number): Input {
+  if (skill.name === 'random') {
+    // A new handful of keys every half second.
+    if (!memory.at || s.time > memory.at) ((memory.at = s.time + 0.5), (memory.off = random() * 2 - 1), (memory.wait = Math.floor(random() * 8)));
+    const keys = memory.wait ?? 0;
+    return { side: (keys & 1) * 2 - 1, ahead: (keys & 2) - 1, run: false, yaw: s.yaw + (memory.off ?? 0) * 3 * dt, pitch: 0, fire: (keys & 4) > 0, reload: false };
+  }
   const near = [...s.foes].sort((a, b) => Math.hypot(a.x - s.x, a.z - s.z) - Math.hypot(b.x - s.x, b.z - s.z))[0],
     input: Input = { side: 0, ahead: 0, run: false, yaw: s.yaw, pitch: 0, fire: false, reload: !near && s.rounds < s.rules.magazine * 0.6 };
   if (!near) {

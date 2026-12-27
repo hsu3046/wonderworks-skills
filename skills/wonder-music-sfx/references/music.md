@@ -51,7 +51,7 @@ Several parts in one file: cut each, join them with ffmpeg, and add the length o
 ## Fit it into the mix
 
 - Music sits below the effects that tell the player something. Start at a level of 0.5 to 0.6 with effects at 0.6 to 0.9, then compare on small speakers.
-- Lower the music a little for the loudest moments, instead of raising the effect until it distorts.
+- Lower the music for a moment at the most important events, with `duck()` in the mixer, instead of raising the effect until it distorts.
 - Change parts on a bar line, with a fade of 0.3 to 1 second.
 - Muffle it with a low-pass filter for a pause menu, under water or for low health. It costs nothing and is understood at once.
 - One minute in stereo AAC at 160 kbit/s weighs about 1.2 MB. Load it only when the visitor turns sound on.

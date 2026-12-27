@@ -36,7 +36,7 @@ Some steps need more, and each skill says so before it begins:
 | Screenshots, speed, recording | Chrome or Chromium |
 | Models, baked light, 3D shots in films | [Blender](https://www.blender.org) 5.2 or later |
 | Motion graphics films | Python 3.10 or later, numpy, skia-python |
-| Generated models, pictures, sound | An account with Tripo or Higgsfield. Optional, and costs credits |
+| Generated models, pictures, sound | An account with Tripo or Higgsfield. Optional, and costs credits. In Codex, sound effects come first from the Sound plugin of a paid ChatGPT plan |
 
 Every skill also describes a way without paid services.
 

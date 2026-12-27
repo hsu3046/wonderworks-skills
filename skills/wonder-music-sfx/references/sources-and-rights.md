@@ -1,6 +1,6 @@
 # Where sounds may come from
 
-Checked on 26 December 2026. This is how we decide, not legal advice. Open the licence page again on the day you publish.
+Checked on 26 and 27 December 2026. This is how we decide, not legal advice. Open the licence page again on the day you publish.
 
 ## The question that decides
 
@@ -13,6 +13,7 @@ A visitor can take a file out of a public repository or a web page. So ask not â
 | [Freesound](https://freesound.org/help/faq/), sounds marked CC0 | Yes | Every sound has its own licence. Read the mark on its page, not in the search list |
 | [Kenney](https://kenney.nl/assets/interface-sounds) | Yes | CC0. Interface and impact sounds |
 | CC BY | Yes | Name author, title, licence, link and changes |
+| ChatGPT Sound, `$audiogen:generate-audio` in Codex | Yes, with a notice | The [terms](https://openai.com/policies/terms-of-use/) give you the output, and we found no ban on handing files on. No rules for Sound alone. Not CC0; others may get similar sounds; never call it a real recording. Europe has terms of its own. Recordings of ChatGPT *Voice* are another matter: not to be passed on |
 | Mirelo SFX and Seed Audio through Higgsfield, paid plan | With conditions | Separate notice, no licence for AI training. See the open question |
 | Stable Audio 3 | With conditions | Company and its group below one million dollars a year, and registered |
 | CC BY-NC | No | A company site is commercial |

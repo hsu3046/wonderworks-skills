@@ -94,7 +94,7 @@ One object, vehicle or character: `wonder-blender-models`. Generated models and 
 
 ## Done when
 
-- The first view, seen for five seconds by someone who does not know the project, is named as the right kind of place.
+- The first view, seen for five seconds by someone who does not know the project, is named as the right kind of place. If no person is there, ask a fresh agent that gets only the brief and pictures. Repair its worst true fault; two rounds at most.
 - Every stop of the route is reachable, and nothing floats, flickers or pops along it.
 - Day and night both work, if both were asked for.
 - The estimates list, the sources with their licences, and the measured frame time are written down.

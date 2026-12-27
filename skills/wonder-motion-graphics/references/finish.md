@@ -5,6 +5,7 @@
 - **Same clock.** Take times from the film's variables. If a move changes after a new simulation, compute the sound afterwards.
 - **Hits** start on the frame of the contact. As a rule of thumb up to 50 ms late still feels together, while early feels wrong. A whoosh *peaks* at the contact, so it starts before it (`peak=0.9`).
 - **Few sounds with jobs:** a bed (−20 dB or lower), hits, one signature for the turn. Climbing notes for steps, a chord for the arrival, silence before the loudest hit.
+- **Make room for the main hit:** add pad and music with `bed=True`, then `m.duck(second)` takes them 8 dB down for a moment. For one or two hits, not for all.
 - **Phones play little below 200 Hz.** Give every low hit a body above that.
 - **Level:** −16 to −14 LUFS for online video, true peak at −1 dB or lower; broadcast has its own rules (EBU R 128: −23 LUFS). Mix to the target instead of pressing it up at the end: a limiter that takes 5 dB flattens the hits.
 - Most feeds start muted. The film must work without sound, and be better with it.
@@ -21,7 +22,7 @@ You can measure loudness and timing. You cannot hear. Say so, and name three mom
 | Still for over half a second | Fine for a title card, dead in most holds |
 | Empty first frame | Feeds use it as the cover. Start inside the event |
 | Flashes | Over 3 in a second is a stop. Counted after WCAG 2.2: changes of a tenth of the brightness range over a quarter of any third-by-third window. Rows of light and dark objects racing past count too: one of our shots went from 5.5 to 1.5 when the camera slowed. A strobe is never worth it |
-| Hit without a sound start | Wrong time, or the hit is covered by a louder sound |
+| Hit without a sound start | Wrong time, or covered by a louder sound. `--sound-sheet s.png` shows it: starts belong on their line or a hair to the right |
 | Seam | More than about twice the usual step between frames is visible in a loop |
 
 The flash count is a screening aid. Broadcasters ask for a certified test (Harding FPA).

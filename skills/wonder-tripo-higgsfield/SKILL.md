@@ -16,7 +16,8 @@ A generator gives you raw material. The picture you feed it and the work afterwa
 | Concept pictures, character sheets, surfaces, skies | Higgsfield image models | Cheap: 1.5–2.5 credits a picture in our work |
 | A character or prop as a mesh | Tripo Studio, multiview | Four consistent views leave less to guess than one |
 | Many small props | One picture each, HD model without extras | Detail beyond what survives reduction is wasted |
-| Music, sound effects, short voices | Higgsfield audio models | See the `wonder-music-sfx` skill if it is installed |
+| Sound effects, in Codex with the Sound plugin | `$audiogen:generate-audio` | Part of paid ChatGPT plans, so other credits are saved |
+| Sound effects elsewhere, music, short voices | Higgsfield audio models | See the `wonder-music-sfx` skill if it is installed |
 | Parts that move: eyes, scarf, bag, tail, wings, weapon | Code or Blender, not a generator | A generated one is fused to the skin |
 
 Tripo models also exist inside Higgsfield and draw on Higgsfield credits. When the user pays for both, ask once which account pays for what and keep to it, also when one of them fails: switching spends money that was planned for something else.
@@ -32,9 +33,11 @@ Signing in, paying and accepting terms are the user's part. Never ask for a pass
 
 ## Order of work for a model
 
+For more than three models read [several-assets.md](references/several-assets.md) first: a list with a total to approve, one leading picture, and three test pieces before the rest.
+
 1. **Concept.** Make two or three pictures that differ in idea, not in detail. Let the user choose. Changing a picture costs far less than changing a mesh.
 2. **Four-view sheet.** Redraw the chosen picture as front, left, back and right in an A-pose, in flat light, without the parts that will move. Use the prompt in [character-sheets.md](references/character-sheets.md). This step decides most of the quality.
-3. **Look at the sheet closely** for extra limbs, letters, logos, shadows, and arms that touch the body. Repair the picture first.
+3. **Look at the sheet closely** for extra limbs, letters, logos, shadows, and arms that touch the body. Repair the picture first. A fresh agent that sees only the brief and the sheet finds more than you do.
 4. **Cut it** into views of one scale. The right view is the mirrored left view, which keeps the two sides consistent:
    ```sh
    node scripts/split_views.mjs sheet.png views/ --views front,left,back --mirror-right
@@ -70,5 +73,6 @@ Signing in, paying and accepting terms are the user's part. Never ask for a pass
 - [tripo.md](references/tripo.md): connect, choose a model, price table, task flow, download. Read before the first Tripo call.
 - [higgsfield.md](references/higgsfield.md): connect, choose models, quote, batches, uploads. Read before the first Higgsfield call.
 - [character-sheets.md](references/character-sheets.md): prompts for concepts, four-view sheets and surfaces, with what to check. Read before drawing a sheet.
+- [several-assets.md](references/several-assets.md): list, budget, test pieces, batch. Read when a scene needs more than three models.
 - [rights.md](references/rights.md): what may go into a public repository, and notices to copy. Read before publishing.
 - [free-route.md](references/free-route.md): the same results without a paid service.

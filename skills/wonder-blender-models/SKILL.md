@@ -76,6 +76,7 @@ Work small first: `--texture 1024 --shade 8` finishes in about a minute. Raise b
 ## Rules that save a day
 
 - **A number never accepts a model.** Our worst faults, a sleeve in one flat colour and a hand with two thumbs, passed every measurement.
+- **Let somebody new look.** Give a fresh agent the source picture and the turnaround, without your explanation, and ask for the five worst differences. Check each in the picture and repair the worst. Show old and new unlabelled: the new one stays only if it wins. Two rounds at most.
 - **Change one stage, then look again.** After a new layout, bake again; after a new bake, check that the picture you look at is newer than the file.
 - **Repair by region, not by colour.** "All dark pixels" also catches eyebrows and laces.
 - **Soft limits, never on/off.** A hard border in weights or masks makes neighbouring points jump and shows as a dent or a line.

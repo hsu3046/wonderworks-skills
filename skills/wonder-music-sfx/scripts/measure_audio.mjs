@@ -8,17 +8,23 @@ import {basename} from 'node:path';
 const help = `Measure sound files and point out what a listener would notice.
 
   node measure_audio.mjs file [file ...] [--loop] [--loop-length seconds] [--variants] [--json]
+  node measure_audio.mjs mix.wav --picture mix.png [--marks 0.5,1.25] [--part 0,8]
 
   --loop         The files repeat: also check the join between end and start.
   --loop-length  Seconds that repeat, when the file is longer than its loop.
   --variants     The files are versions of one event: also check that they are equally loud.
+  --picture      Also draw one file: time to the right, low sounds at the bottom, bright is loud.
+                 Ticks along the bottom are seconds, every fifth is longer.
+  --marks        Moments of the scene in seconds, drawn as lines. A sound should start on its line
+                 or a hair to the right of it. Whatever starts to the left is heard too early.
+  --part         Draw only this stretch. Eight seconds show 5 ms for each pixel.
 
 loud     loudness of the whole file (LUFS), as in broadcasting
 moment   loudness of its loudest 0.4 seconds: compare effects by this one
 peak     highest sample (dBFS)
 onset    when the sound really begins`;
-const args = process.argv.slice(2), at = args.indexOf('--loop-length'), length = at < 0 ? 0 : Number(args[at + 1]);
-const files = args.filter((a, i) => !a.startsWith('--') && (at < 0 || i !== at + 1)), looping = args.includes('--loop') || length > 0;
+const args = process.argv.slice(2), VALUES = ['--loop-length', '--picture', '--marks', '--part'], value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args[i + 1] ?? ''; }, length = Number(value('--loop-length') ?? 0);
+const files = args.filter((a, i) => !a.startsWith('--') && !VALUES.includes(args[i - 1])), looping = args.includes('--loop') || length > 0;
 if (!files.length || args.includes('--help')) { console.log(help); process.exit(args.includes('--help') ? 0 : 1); }
 
 const R = 48000, db = v => 20 * Math.log10(Math.max(v, 1e-9));
@@ -48,6 +54,19 @@ function loudness(x, C) {
   return {loud: lufs(mean(heard.filter(p => lufs(p) > gate))), moment: lufs(Math.max(...blocks))};
 }
 const level = (x, from, to) => { let s = 0; from = Math.max(0, from | 0); to = Math.min(x.length / 2, to | 0); for (let i = from * 2; i < to * 2; i++) s += x[i] ** 2; return db(Math.sqrt(s / Math.max(1, (to - from) * 2))); };
+
+/** Time against pitch, with lines at the moments of the scene. */
+function draw(file, out, marks, part) {
+  if (!/\.png$/i.test(out)) throw new Error('--picture takes the name of a .png file');
+  const all = Number(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).stdout), [from, to] = part ?? [0, all], span = Math.min(to, all) - from;
+  if (!(span > 0)) throw new Error(`--part has to lie within the ${all.toFixed(2)} seconds of the file`);
+  const W = 1600, x = t => Math.round((t - from) / span * W), box = (x, y, h, w, color) => `drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=${color}:t=fill`;
+  const lines = marks.filter(t => t >= from && t <= from + span).flatMap(t => [box(Math.min(W - 1, x(t)), 24, 400, 1, 'cyan@0.6'), box(Math.max(0, x(t) - 1), 0, 24, 3, 'cyan')]);
+  const ticks = Array.from({length: Math.floor(from + span) - Math.ceil(from) + 1}, (_, i) => Math.ceil(from) + i).map(s => box(Math.min(W - 2, x(s)), 424, s % 5 ? 8 : 20, 2, 'white'));
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(from), '-t', String(span), '-i', file, '-lavfi', ['showspectrumpic=s=1600x400:legend=0:scale=log:fscale=log:start=40:stop=16000:drange=70:color=intensity', 'pad=1600:448:0:24:0x303030', ...lines, ...ticks].join(), '-frames:v', '1', '-update', '1', out]);
+  if (r.status) throw new Error(String(r.stderr).trim().split('\n').at(-1));
+  console.log(`${out}  ${from.toFixed(2)} to ${(from + span).toFixed(2)} s, ${(span / W * 1000).toFixed(1)} ms for each pixel, ${marks.length} marks. Open it and look.`);
+}
 
 const rows = []; let failed = false;
 for (const file of files) {
@@ -88,4 +107,11 @@ else {
   }
   if (common !== undefined) console.log(`All of them can reach ${common.toFixed(1)} LUFS without clipping: cut each with --loud ${common.toFixed(1)}`);
 }
+const picture = value('--picture');
+if (picture !== undefined) try {
+  const list = name => (value(name) ?? '').split(',').filter(Boolean).map(Number), marks = list('--marks'), part = value('--part') === undefined ? undefined : list('--part');
+  if (files.length !== 1) throw new Error('--picture draws one file at a time');
+  if (marks.some(Number.isNaN) || part && (part.length !== 2 || part.some(Number.isNaN))) throw new Error('--marks takes seconds such as 0.5,1.25 and --part two of them');
+  draw(files[0], picture, marks, part);
+} catch (e) { console.error(e.message); failed = true; }
 process.exitCode = failed ? 1 : 0;

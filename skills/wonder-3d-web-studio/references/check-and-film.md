@@ -52,6 +52,10 @@ node scripts/record.mjs http://localhost:4173 preview.mp4 --draw renderAt --size
 
 The page offers `renderAt(seconds)`. If the scene has a fixed step, let it run the missing steps with the same seed and a scripted input, then draw once. Clocks (`performance.now`, `Date.now`) and unseeded chance must not reach the scene.
 
+**Drawn alone, a moment must look the same.** Afterwards the script opens the page anew and draws a middle and the last moment without what came before. A warning means that something is carried from frame to frame: a canvas setting that is not put back, unseeded chance, a clock, a file still loading. The film may look right today and different after the next cut. In our test one forgotten `lineCap` changed all later frames, and nobody would have seen why. `--check 0` skips it where a long simulation has to run again.
+
+**Fast things need blur.** Without it, something that moves 40 pixels a frame is seen as a row of copies. `--blur 8` draws each frame eight times while the shutter is open and mixes them as light, so that bright things leave bright trails. It takes eight times as long. Raise it until steps disappear: about one sample for every 2 to 3 pixels moved during the open half of the frame. `--shutter 0.5` is the usual look of film; less is harsher. Leave it out if the scene blurs by itself. Judge it in `--still 2.5 --blur 8`, which saves one moment as a PNG, before you render the whole.
+
 HyperFrames renders the same way: it moves a paused timeline from frame to frame. If its skill is installed, use it to join several shots, or for titles, captions and cuts that the user wants to edit by hand; feed it shots made as above. A film recorded in real time stays uneven, whatever assembles it.
 
 Record in real time when a scene cannot be advanced by hand, and for reviews:

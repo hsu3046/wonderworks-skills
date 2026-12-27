@@ -18,7 +18,7 @@ A film in code is a function of time: the same second always gives the same pict
 5. **Make three style frames first**: opening, turning point, end. They must look finished as stills.
 6. **Draft** at half size without motion blur. Fix timing here.
 7. **Add sound** from the same time variables as the picture, then render the master.
-8. **Review** with the script *and* your eyes, change what is weak, render again. Plan at least one such round.
+8. **Review** with the script and your eyes. Then give a fresh agent only the brief and the film, not your explanation. Repair the worst fault; the new version stays only if it wins unlabelled. Two rounds at most.
 9. **Deliver** the files each place needs. Say what you did not check.
 
 ## Choose the medium
@@ -54,11 +54,11 @@ blender --background --factory-startup --python scripts/blender_gl_film.py -- --
 
 - **One thing moves the eye at a time.** Others follow 2 to 6 frames later or stay still.
 - **Arrive fast, settle soft, then hold.** The hold is where a film is read. Keep a line until you can read it aloud twice; give the final line at least 2 seconds.
-- **Let something stay alive in a hold**: a sway, a breath, light. A frozen picture looks like a broken player.
-- **A transition carries meaning**: the object of one scene becomes the material of the next. Fades say nothing.
+- **Let something stay alive in a hold**: a sway, a breath, light.
+- **A transition carries meaning**: the object of one scene becomes the material of the next.
 - **Three to five colors with jobs.** Keep one for the hero and use it nowhere else.
 - **Off-center by default.** Cut letters by the frame, leave one large empty area, let sizes differ by five times.
-- **Tools, hands and falling things obey physics.** A wrong pair of scissors is noticed before a wrong color.
+- **Tools, hands and falling things obey physics.**
 - **Never more than three flashes in a second**, including rows of light and dark things racing past.
 - **Words are checked like code**: spelling, claims, sources, and what the last line means when quoted alone.
 

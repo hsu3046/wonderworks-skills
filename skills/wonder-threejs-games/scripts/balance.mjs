@@ -24,6 +24,9 @@ The rules file is a module with these exports. Nothing in it may use the page, t
   bot(state, skill, random, memory, dt)   what a person of that skill would do now: the input for step
   report(state)                           { over: true|false, stage: 1, 2, 3 …, any other numbers }
   skills                                  [{ name: 'beginner', … }, … ] from weakest to strongest
+  probes                                  optional: { flawless: skill, random: skill }, two players that nobody is.
+                                          If flawless loses early, the rules leave no way out. If random does as
+                                          well as the beginner, it does not matter what the player does.
 
 assets/example-rules.ts of this skill is a complete example:
 
@@ -79,6 +82,8 @@ try {
 for (const name of ['start', 'step', 'bot', 'report']) if (typeof rules[name] !== 'function') stop(`The rules file has no exported function "${name}". Run with --help for what it needs.`);
 const skills = rules.skills;
 if (!Array.isArray(skills) || !skills.length) stop('The rules file has to export "skills", a list such as [{ name: "beginner" }, { name: "good" }].');
+const probes = Object.entries(rules.probes ?? {});
+for (const [name] of probes) if (!['flawless', 'random'].includes(name)) stop(`"probes" knows flawless and random, not "${name}".`);
 
 /** The same row of numbers for the same seed. */
 function dice(seed) {
@@ -114,11 +119,11 @@ function play(skill, seed, set) {
     began[now.stage] ??= time;
     if (!Number.isFinite(now.stage)) stop(`The stage became ${now.stage} in game ${seed}.`);
   }
-  return { ...now, time, began };
+  return { ...now, time, began, seed };
 }
 
 function run(set) {
-  return skills.map((skill, k) => {
+  const result = skills.map((skill, k) => {
     const games = Array.from({ length: options.games }, (_, i) => play(skill, options.seed + i, set)),
       first = Math.min(...games.flatMap((g) => Object.keys(g.began).map(Number).filter((n) => n > 0))),
       last = Math.max(...games.map((g) => g.stage)),
@@ -130,7 +135,7 @@ function run(set) {
       stages.push({ stage: n, entered, fell, share: entered ? fell / entered : 0, seconds: mean(lengths) });
     }
     const extra = {};
-    for (const [name, value] of Object.entries(games[0])) if (typeof value === 'number' && !['stage', 'time'].includes(name)) extra[name] = mean(games.map((g) => g[name]));
+    for (const [name, value] of Object.entries(games[0])) if (typeof value === 'number' && !['stage', 'time', 'seed'].includes(name)) extra[name] = mean(games.map((g) => g[name]));
     return {
       name: skill.name ?? `skill ${k + 1}`,
       low: quantile(games.map((g) => g.stage), 0.1),
@@ -142,6 +147,13 @@ function run(set) {
       extra,
     };
   });
+  // A hundred games are enough here: these two answer yes or no.
+  for (const [name, skill] of probes) {
+    const games = Array.from({ length: Math.min(100, options.games) }, (_, i) => play(skill, options.seed + i, set)),
+      lost = games.filter((g) => g.over && g.stage <= result[0].middle).sort((a, b) => a.stage - b.stage);
+    (result.probes ??= {})[name] = { middle: quantile(games.map((g) => g.stage), 0.5), early: lost.length / games.length, first: lost[0] && { seed: lost[0].seed, stage: lost[0].stage, seconds: lost[0].time } };
+  }
+  return result;
 }
 
 /** What a designer should look at. The limits are rules of thumb, not laws. */
@@ -170,6 +182,10 @@ function warnings(result) {
   if (blocked) out.push(`Impossible: stage ${blocked.stage} ends ${percent(blocked.share)} of the games even for ${strong.name}.`);
   if (result.length > 1 && strong.middle - weak.middle < 1) out.push(`Skill does not matter: the middle game ends in stage ${weak.middle} for ${weak.name} and ${strong.middle} for ${strong.name}.`);
   for (let i = 1; i < result.length; i++) if (result[i].middle < result[i - 1].middle) out.push(`${result[i].name} does worse than ${result[i - 1].name}: check the bot before the game.`);
+  const { flawless, random } = result.probes ?? {};
+  if (flawless?.early > 0.02) out.push(`No way out: ${percent(flawless.early)} of the games without a single mistake are lost by stage ${weak.middle}, which half of the ${weak.name} games get to. Watch one: --seed ${flawless.first.seed}, stage ${flawless.first.stage}, after ${flawless.first.seconds.toFixed(0)} s.`);
+  else if (flawless?.middle < strong.middle - 1) out.push(`Flawless does worse than ${strong.name} (stage ${flawless.middle} against ${strong.middle}): its plan is poor. Mend that bot before you believe it.`);
+  if (random && random.middle >= weak.middle) out.push(`Choices do not matter: random input gets to stage ${random.middle}, ${weak.name} to ${weak.middle}.`);
   return out;
 }
 
@@ -181,6 +197,7 @@ function show(result) {
     for (const s of r.stages.slice(0, options.stages)) console.log(`  ${String(s.stage).padStart(5)}  ${String(s.entered).padStart(7)}  ${bar(s.share)} ${String(Math.round(s.share * 100)).padStart(3)}%  ${s.seconds ? s.seconds.toFixed(0).padStart(7) : '      –'}`);
     if (r.stages.length > options.stages) console.log(`  … ${r.stages.length - options.stages} more stages, see --stages`);
   }
+  for (const [name, p] of Object.entries(result.probes ?? {})) console.log(`\n${name}: half of the games end by stage ${p.middle}`);
 }
 
 /** A misspelt name changes nothing, and a table does not show that. */
@@ -201,7 +218,7 @@ if (sweep) {
 } else {
   const result = run(knobs),
     found = warnings(result);
-  if (options.json) console.log(JSON.stringify({ result, warnings: found }));
+  if (options.json) console.log(JSON.stringify({ result, probes: result.probes, warnings: found }));
   else {
     show(result);
     console.log(found.length ? `\nLook at this:\n${found.map((w) => `  - ${w}`).join('\n')}` : '\nNo warnings.');

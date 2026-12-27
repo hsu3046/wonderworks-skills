@@ -18,6 +18,7 @@ This page describes how we decide. It is not legal advice. Terms change: open th
 | CC BY-SA, ODbL | Usually | The derived file or data keeps that licence |
 | CC BY-NC, “free for personal use” | No | A company site is commercial |
 | Generated 3D models and pictures, paid plan | Yes, with a separate notice | Original designs only |
+| Generated sound, ChatGPT Sound in Codex | Yes, with a separate notice | The [terms](https://openai.com/policies/terms-of-use/) give you the output; read on 27 December 2026. Not CC0 |
 | Generated sound (Mirelo, Seed Audio via Higgsfield), paid plan | With conditions | See below |
 | ElevenLabs sound effects | No | Their [terms](https://elevenlabs.io/creative-terms) forbid offering effects as separate files |
 | Epidemic Sound, Sonniss, BOOM, Pixabay, Mixkit | No | Use inside a work only; the file itself may not be passed on |
