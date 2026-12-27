@@ -1,0 +1,4 @@
+interface:
+  display_name: "실시간 그래픽 최적화"
+  short_description: "Canvas·WebGL 효과의 프레임 비용과 렌더 수명을 최적화합니다"
+  default_prompt: "$web-realtime-performance로 현재 그래픽 효과의 발열·반복 작업을 진단하고 외형을 유지할 개선안을 제안해줘."

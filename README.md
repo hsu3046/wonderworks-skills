@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md)
 
-Seven skills that teach a coding agent how to make 3D web works: models, places, games, sound and films. They hold what we learned while building [Wonderworks](https://github.com/hsu3046/WonderWorks), a gallery of interactive 3D pieces, together with the scripts we wish we had had from the start.
+Eighteen skills that teach a coding agent how to make 3D web works. Seven are about the work itself: models, places, games, sound and films. Eleven are about the web page around it. They hold what we learned while building [Wonderworks](https://github.com/hsu3046/WonderWorks), a gallery of interactive 3D pieces, together with the scripts we wish we had had from the start.
 
 They follow the open [Agent Skills](https://agentskills.io/specification) format. Claude Code and Codex read them as they are, and so should any other agent that supports the format.
 
@@ -16,6 +16,22 @@ They follow the open [Agent Skills](https://agentskills.io/specification) format
 | [wonder-music-sfx](skills/wonder-music-sfx/SKILL.md) | Find, make, cut and mix music and sound effects |
 | [wonder-motion-graphics](skills/wonder-motion-graphics/SKILL.md) | Make motion graphics films with code |
 
+The page around the 3D. These eleven are written in Korean, which agents follow as well as English:
+
+| Skill | Use it to |
+|---|---|
+| [web-experience-architecture](skills/web-experience-architecture/SKILL.md) | Plan a site of several scenes: order, state, mobile |
+| [web-scroll-motion](skills/web-scroll-motion/SKILL.md) | Tie what is seen to the scroll position, pin scenes, jump to anchors |
+| [web-carousel-gallery](skills/web-carousel-gallery/SKILL.md) | Build carousels and galleries that keep the selected item right |
+| [web-overlay-navigation](skills/web-overlay-navigation/SKILL.md) | Open menus and dialogs, and return to the same place |
+| [web-media-experience](skills/web-media-experience/SKILL.md) | Connect intros, video and music to what is really playing |
+| [web-layered-layout](skills/web-layered-layout/SKILL.md) | Lay out overlaps, masks and decoration that survive a small screen |
+| [web-3d-interaction](skills/web-3d-interaction/SKILL.md) | Turn a 3D object by touch without breaking scroll and pinch |
+| [web-particle-morph](skills/web-particle-morph/SKILL.md) | Change particle clouds from one shape to another |
+| [web-glow-postprocessing](skills/web-glow-postprocessing/SKILL.md) | Get bloom, tone mapping and colour right |
+| [web-realtime-performance](skills/web-realtime-performance/SKILL.md) | Find what makes a live scene slow or hot |
+| [web-reference-analysis](skills/web-reference-analysis/SKILL.md) | Take a site or a recording apart into scenes and states |
+
 ## Install
 
 You need [Node.js](https://nodejs.org) 22.18 or later. Get this folder and keep it where it can stay, then link it for the agent you use:
@@ -26,7 +42,7 @@ cd wonderworks-skills
 node tools/link.mjs claude codex
 ```
 
-Start a new session afterwards. The command makes links, so `git pull` in this folder updates the skills. `node tools/link.mjs --help` shows how to install for one project, how to copy instead, and how to take the links away.
+Start a new session afterwards. The command makes links, so `git pull` in this folder updates the skills. A folder of the same name that is already there is left alone. `node tools/link.mjs --help` shows how to install for one project, how to copy instead, and how to take the links away.
 
 Some steps need more, and each skill says so before it begins:
 

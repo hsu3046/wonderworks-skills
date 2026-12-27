@@ -1,0 +1,4 @@
+interface:
+  display_name: "웹 레퍼런스 분석"
+  short_description: "사이트와 녹화에서 장면·상태 전환·재사용할 동작을 추출합니다"
+  default_prompt: "$web-reference-analysis로 첨부 레퍼런스에서 응용할 인터랙션을 분석하고 구현 명세로 정리해줘."

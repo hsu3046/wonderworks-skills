@@ -1,0 +1,4 @@
+interface:
+  display_name: "파티클 형상·모핑"
+  short_description: "GPU 점군의 형상 전환·분산·재결합과 힘 반응을 구현합니다"
+  default_prompt: "$web-particle-morph로 기존 웹사이트의 로고 점군이 다른 형상으로 부드럽게 전환되도록 구현해줘."

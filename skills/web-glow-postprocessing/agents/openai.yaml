@@ -1,0 +1,4 @@
+interface:
+  display_name: "발광·Bloom 후처리"
+  short_description: "3D 장면의 빛 번짐과 색 공간·톤매핑·합성을 구현합니다"
+  default_prompt: "$web-glow-postprocessing으로 기존 3D 장면의 발광을 조정하고 후처리 전후 색 공간을 점검해줘."

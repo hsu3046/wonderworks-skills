@@ -1,0 +1,4 @@
+interface:
+  display_name: "영상·음악 연출"
+  short_description: "영상·음악의 재생 상태와 인트로·시각 효과를 연결합니다"
+  default_prompt: "$web-media-experience로 영상 인트로와 음악에 동기화되는 시각 효과를 구현해줘."

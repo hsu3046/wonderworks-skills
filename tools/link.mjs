@@ -10,10 +10,11 @@ const source = resolve(dirname(fileURLToPath(import.meta.url)), '../skills'), ar
 const HOMES = {claude: join(homedir(), '.claude/skills'), codex: join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), 'skills'), agents: join(homedir(), '.agents/skills')};
 const help = `Link the skills into the folders where agents look for them.
 
-  node tools/link.mjs claude codex          link all seven for Claude Code and Codex
+  node tools/link.mjs claude codex          link all skills for Claude Code and Codex
   node tools/link.mjs agents                the shared folder ~/.agents/skills, read by newer agents
   node tools/link.mjs ./my-project/.agents/skills     one project only
   node tools/link.mjs codex --only wonder-blender-models,wonder-3d-worlds
+  node tools/link.mjs claude --only web-scroll-motion     the names are the folders in skills/
   node tools/link.mjs claude --copy         copy instead of link, for Windows or another computer
   node tools/link.mjs claude --unlink       take the links away again
 

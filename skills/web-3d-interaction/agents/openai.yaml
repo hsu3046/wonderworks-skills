@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D 회전·터치 조작"
+  short_description: "3D 회전·탭 입력을 모바일 스크롤·핀치와 조율해 구현합니다"
+  default_prompt: "$web-3d-interaction으로 3D 뷰어의 터치 회전을 개선하되 페이지 스크롤과 핀치 확대를 유지해줘."

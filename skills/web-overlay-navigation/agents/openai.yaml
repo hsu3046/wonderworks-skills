@@ -1,0 +1,4 @@
+interface:
+  display_name: "모달·내비게이션"
+  short_description: "전체 화면 메뉴와 상세 창·스크롤 및 포커스 복귀를 구현합니다"
+  default_prompt: "$web-overlay-navigation로 모바일 상세 창을 닫으면 보던 목록 위치로 돌아오게 구현해줘."

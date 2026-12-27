@@ -1,0 +1,4 @@
+interface:
+  display_name: "캐러셀·갤러리"
+  short_description: "순환 목록과 가변 폭 카드·선택된 상세 콘텐츠를 연결합니다"
+  default_prompt: "$web-carousel-gallery로 가변 너비 작품 목록과 선택한 작품의 상세 표시를 구현해줘."

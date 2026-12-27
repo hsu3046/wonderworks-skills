@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: GPL-3.0-only; Copyright (C) 2026 AIB Inc. */
+.iw-stage{--stage-bg:#eeeadf;--stage-ink:#22352c;position:relative;isolation:isolate;background:var(--stage-bg);color:var(--stage-ink);padding:clamp(24px,6vw,88px)}
+.iw-content{position:relative;z-index:2;min-width:0;max-width:100%}
+.iw-decor{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}
+.iw-grid{background-image:linear-gradient(#0001 1px,transparent 1px),linear-gradient(90deg,#0001 1px,transparent 1px);background-size:var(--grid-size,40px) var(--grid-size,40px)}
+.iw-noise{background-image:var(--noise-image,none);background-size:var(--noise-size,140px);background-repeat:repeat;opacity:var(--noise-opacity,.08)}
+.iw-sticker{position:absolute;right:var(--sticker-x,4%);top:var(--sticker-y,6%);padding:12px 20px;transform:rotate(var(--sticker-angle,-8deg));background:var(--sticker-color,#f6c95f);color:#222;box-shadow:5px 5px 0 #222;border:2px solid #222;font-weight:700}
+.iw-media-frame{position:relative;min-width:0;width:100%;padding:clamp(8px,2vw,20px);background:var(--frame-color,#263b32);border-radius:28px;box-sizing:border-box}
+.iw-frame-defs{position:absolute;pointer-events:none}
+.iw-media-mask{position:relative;aspect-ratio:var(--frame-ratio,16/10);overflow:hidden;background:#dde1dc}
+.iw-media-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px);transform:scale(1.12);pointer-events:none}
+.iw-media-image{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.iw-media-fallback{box-sizing:border-box;margin:0;display:grid;place-items:center;height:100%;padding:24px;text-align:center}
+@media(max-width:600px){.iw-stage{padding:24px}.iw-sticker{font-size:.8rem;padding:8px 12px}}

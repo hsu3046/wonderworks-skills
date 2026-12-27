@@ -2,7 +2,7 @@
 
 These rules apply to every skill in `skills/`. They keep the set cheap to load, portable between agents and safe to share.
 
-## The seven skills
+## The `wonder-*` skills: 3D, sound and film
 
 | Folder | Owns |
 |---|---|
@@ -16,9 +16,9 @@ These rules apply to every skill in `skills/`. They keep the set cheap to load, 
 
 A subject lives in one skill only. When another skill is needed, name it (“use the `wonder-music-sfx` skill if it is installed”) and add one sentence that is enough to go on without it. Never link to a file of a sibling skill, because each folder can be installed alone.
 
-## Neighbours that already exist
+## The `web-*` skills: the page around the 3D
 
-A separate set of `web-*` skills covers the web page around the 3D. Do not write their subject again. Point to the skill by name, “if it is installed”, and give the one or two sentences that are enough without it.
+These eleven were written before the others, and in Korean. Keep them in Korean. Do not write their subject again in a `wonder-*` skill. Point to the skill by name, “if it is installed”, and give the one or two sentences that are enough without it.
 
 | Skill | Owns |
 |---|---|
@@ -30,7 +30,7 @@ A separate set of `web-*` skills covers the web page around the 3D. Do not write
 | `web-reference-analysis` | Taking a site or a recording apart into scenes, states and evidence |
 | `web-experience-architecture`, `web-scroll-motion`, `web-carousel-gallery`, `web-layered-layout`, `web-overlay-navigation` | Page structure, scrolling, lists, layers, dialogs |
 
-Our skills own what those leave out: making the model, the place, the game, the sound and the film, and proving that the result is right.
+The `wonder-*` skills own what those leave out: making the model, the place, the game, the sound and the film, and proving that the result is right.
 
 ## Layout
 
@@ -45,14 +45,14 @@ skill-name/
 
 - Frontmatter: `name`, `description`, `license: GPL-3.0-only`, and `compatibility` when a program is required. Nothing else, so that every agent accepts it.
 - `name` equals the folder name. Some agents see only the name before they choose, so it says what the skill does.
-- `description`: at most 450 characters. The first 100 characters must name the tasks by themselves: with many skills installed, Codex showed only that much of each (seen with 237 skills, December 2026), and then our sound skill was passed over. After that, when to use it and when not to. End with three to six Korean search words in brackets, because many requests arrive in Korean.
+- `description`: at most 450 characters. The first 100 characters must name the tasks by themselves: with many skills installed, Codex showed only that much of each (seen with 237 skills, December 2026), and then our sound skill was passed over. After that, when to use it and when not to. End an English description with three to six Korean search words in brackets, because many requests arrive in Korean.
 - `SKILL.md` body: at most 900 words. Someone who reads only this file can do an ordinary job well.
 - Each reference: at most 1,000 words, one level below `SKILL.md`. In `SKILL.md`, say for each one **when** to open it.
 - No README, changelog or history inside a skill.
 
 ## Text
 
-- English, plain and imperative. Explain why a rule exists; a reason lets the reader handle a case that the rule did not foresee.
+- English in `wonder-*`, Korean in `web-*`. Plain and imperative. Explain why a rule exists; a reason lets the reader handle a case that the rule did not foresee.
 - Write for a capable agent that has never seen our projects. Leave out what it already knows, such as what a normal map is.
 - Prefer numbers, thresholds and symptoms with their causes over advice such as “be careful”.
 - Say where a number comes from: measured in our work, stated in documentation with a date, or a rule of thumb. Never invent one.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "인터랙티브 웹 경험 설계"
+  short_description: "복합 인터랙션의 장면 구성과 상태·모바일 동작을 설계합니다"
+  default_prompt: "$web-experience-architecture로 이 사이트의 장면 구성과 인터랙션 연결을 설계해줘."
