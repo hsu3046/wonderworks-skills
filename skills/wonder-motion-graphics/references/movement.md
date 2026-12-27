@@ -12,6 +12,15 @@
 | Heavy | `spring(damping=0.7)`, small squash, dust, a low sound | |
 | Machines, clocks, reels | `"hold"` or a fast step and a stop | 2–5 frames |
 
+`spring()` passes its mark, as measured at 2.5 Hz:
+
+| damping | 0.2 | 0.35 | 0.5 | 0.6 | 0.7 | 0.8 |
+| --- | --- | --- | --- | --- | --- | --- |
+| too far by | 53 % | 31 % | 16 % | 9.5 % | 4.6 % | 1.5 % |
+| calm after | 1.25 s | 0.7 s | 0.5 s | 0.4 s | 0.4 s | 0.25 s |
+
+Twice the `hz` halves the time. More than 15 % is a joke or a toy: spend it once in a film.
+
 The times are rules of thumb; move them until the action lands on its beat. Constant speed is right only for things that really have it: belts, planets, scrolling paper. A thrown thing follows a parabola: even sideways, `4*p*(1-p)` in height.
 
 ## Make it one event
@@ -25,10 +34,6 @@ The times are rules of thumb; move them until the action lands on its beat. Cons
 ## Transitions that say something
 
 Pick one where the last thing of scene A does a job in scene B: a counter's hole becomes a window, a wiped line becomes the horizon, a falling column carries the new color with it, a thing passes close to the lens and the world behind it has changed. Match direction and speed over the change, so that the eye arrives where the next thing begins. Reserve hard cuts for the beat, and list them in `CUTS`, or motion blur will mix the two scenes.
-
-## Camera
-
-Move it for a reason: to make room, to follow, to reveal. One move at a time, eased at both ends, and never at the moment when words must be read. Zoom about the point of interest rather than the middle of the frame. When things must appear or leave, let the camera's own frame do it: a lamp or a wall that pops up inside the picture is the most common fault in 3D films.
 
 ## Loops
 

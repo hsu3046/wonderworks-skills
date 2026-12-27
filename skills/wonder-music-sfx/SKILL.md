@@ -13,11 +13,13 @@ Sound is where a scene that looks good still feels false. In our blind test an e
 
 | Sound | First choice |
 |---|---|
-| You hear the material: gun, glass, metal, wood, water, footstep, voice | A recording. Look for CC0 first, generate what you cannot find |
+| You hear the material: gun, glass, metal, wood, water, footstep, voice | A CC0 recording **and** generated versions, compared blind |
 | It changes all the time: wind, whoosh, engine, tension | Code: filtered noise and oscillators |
 | Interface sounds, bells tuned to the music | Code |
 | Long bed: rain, waterfall, crowd, room | Recording or generated, made endless |
 | Music | One generated or composed piece, cut into parts that loop |
+
+**Compare instead of guessing.** Of ten sounds that our listener chose blind, eight were generated and two were CC0 recordings, and nobody could have said beforehand which. If both are equally good, take the recording: its rights are simpler. Without a yes for credits, compare recordings only and say so.
 
 **To generate an effect in Codex, use the Sound plugin first**: `$audiogen:generate-audio`. It is part of paid ChatGPT plans, within their usage limits. Other agents do not have it, and it may be missing: then use the service the user pays for. How to ask: [sound-effects.md](references/sound-effects.md).
 
@@ -26,7 +28,7 @@ Sound is where a scene that looks good still feels false. In our blind test an e
 ## Order of work
 
 1. **List the sounds**: name, moment, once or lasting, number of versions, length. Three or four versions for a frequent hit, one or two for a bed. Leave out what code will do.
-2. **Collect** candidates: CC0, then generated. Keep the raw files outside the repository, with address, author, licence and date for each. Prompts: [sound-effects.md](references/sound-effects.md), [music.md](references/music.md).
+2. **Collect** for each sound two CC0 recordings and one generated batch. Keep the raw files outside the repository, with address, author, licence and date for each. Prompts: [sound-effects.md](references/sound-effects.md), [music.md](references/music.md).
 3. **Measure** and drop what is unusable:
    ```sh
    node scripts/measure_audio.mjs takes/*.wav --variants

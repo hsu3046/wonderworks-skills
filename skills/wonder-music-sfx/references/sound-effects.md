@@ -20,7 +20,7 @@ Call the skill `$audiogen:generate-audio` and follow its own instructions. Check
 - One clip at a time. If the answer is unclear, look the task up; never send it again blindly. If a request is blocked, do not reword it to get round the block.
 - Measure every file. One developer reports peaks between −49 and −3 dB from the same tool ([source](https://github.com/eerovil/ai-pelit/issues/736)).
 
-If the plugin is missing, say so once and go on with the next source. Do not install or sign in for the user.
+If the plugin is missing, say so once and go on with another generator. Do not install or sign in for the user.
 
 ## Examples
 
@@ -44,7 +44,7 @@ For a short shout give a preset voice and a style: “out of breath, half laughi
 
 ## What our listeners chose
 
-Gun shot and small bell: CC0 recording. Casing, glass, landing, wheels, rail, waterfall, rain, large bell: Mirelo. Groan: Seed Audio, with a CC0 recording close behind. For wheels the CC0 recording was equally liked and steadier, so it was used. This was one listener and ten sounds; treat it as a start, not a law.
+Gun shot and small bell: CC0 recording. Casing, glass, landing, wheels, rail, waterfall, rain, large bell: Mirelo. Groan: Seed Audio, with a CC0 recording close behind. For wheels the CC0 recording was equally liked and steadier, so it was used. This was one listener and ten sounds. It says that both kinds belong in every comparison, not which one wins the next.
 
 ## Cost
 

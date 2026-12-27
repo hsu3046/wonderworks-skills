@@ -30,9 +30,7 @@ A film in code is a function of time: the same second always gives the same pict
 | Meshes, 3D letters, imported models | `blender_gl_film.py`, scene shot in EEVEE | Ordinary Blender scenes |
 | Glass, light through materials | the same with `--engine CYCLES` | Honest light, slower; test few samples first |
 | Web layouts, captions, cuts the user will edit by hand | the `hyperframes` skill, if installed | HTML timeline, also drawn frame by frame |
-| Faces, hands, acting, real places | filmed or generated footage | Code does these badly; add graphics on top |
-
-Mix freely: write 3D shots as numbered pictures, then add letters, graphics and sound in `film.py`.
+| Human faces, hands, real places | filmed or generated footage | Code does these badly; simple creatures can act |
 
 ## Commands
 
@@ -70,6 +68,7 @@ Open the contact sheet. Does it tell the story? Do two pictures look the same? I
 
 - `references/direction.md`: when you look for the idea, write the beat sheet, or the frames look generic.
 - `references/movement.md`: before you animate, and when motion feels stiff, floaty or confusing.
+- `references/camera-and-acting.md`: before the camera moves, for lens and depth of field, or when a character should seem alive.
 - `references/letters.md`: whenever words are on screen, above all with a script other than Latin.
 - `references/look-3d.md`: before any 3D shot; engines, light, blur, noise and render time.
 - `references/finish.md`: for sound level, reading the review, file formats, and many films at once.
