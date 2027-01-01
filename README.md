@@ -24,7 +24,7 @@ The page around the 3D. These eleven are written in Korean, which agents follow 
 | [web-scroll-motion](skills/web-scroll-motion/SKILL.md) | Tie what is seen to the scroll position, pin scenes, jump to anchors |
 | [web-carousel-gallery](skills/web-carousel-gallery/SKILL.md) | Build carousels and galleries that keep the selected item right |
 | [web-overlay-navigation](skills/web-overlay-navigation/SKILL.md) | Open menus and dialogs, and return to the same place |
-| [web-media-experience](skills/web-media-experience/SKILL.md) | Connect intros, video and music to what is really playing |
+| [web-media-experience](skills/web-media-experience/SKILL.md) | Design favicons and loading screens, sync video and music with playback |
 | [web-layered-layout](skills/web-layered-layout/SKILL.md) | Lay out overlaps, masks and decoration that survive a small screen |
 | [web-3d-interaction](skills/web-3d-interaction/SKILL.md) | Turn a 3D object by touch without breaking scroll and pinch |
 | [web-particle-morph](skills/web-particle-morph/SKILL.md) | Change particle clouds from one shape to another |

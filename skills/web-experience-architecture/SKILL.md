@@ -22,7 +22,7 @@ license: GPL-3.0-only
 | 스크롤 진행률·sticky 장면 | web-scroll-motion |
 | 목록 선택·순환·상세 데이터 | web-carousel-gallery |
 | 메뉴·상세 개폐·복귀 | web-overlay-navigation |
-| 인트로·영상·음악 상태 | web-media-experience |
+| 파비콘·로딩 화면·영상·음악 상태 | web-media-experience |
 | 비정형 배치·마스크·장식 레이어 | web-layered-layout |
 | URL/녹화의 미확인 동작 분석 | web-reference-analysis |
 | GPU 점군의 형상·분산·재결합 | web-particle-morph |

@@ -24,7 +24,7 @@
 | [web-scroll-motion](skills/web-scroll-motion/SKILL.md) | 스크롤에 맞춰 바뀌는 화면, 고정되는 장면, 앵커 이동 |
 | [web-carousel-gallery](skills/web-carousel-gallery/SKILL.md) | 선택한 항목이 어긋나지 않는 캐러셀과 갤러리 |
 | [web-overlay-navigation](skills/web-overlay-navigation/SKILL.md) | 메뉴와 상세 창을 열고, 닫으면 보던 자리로 돌아오기 |
-| [web-media-experience](skills/web-media-experience/SKILL.md) | 인트로, 영상, 음악을 실제 재생 상태와 맞추기 |
+| [web-media-experience](skills/web-media-experience/SKILL.md) | 파비콘과 로딩 화면 만들기, 영상과 음악을 실제 재생 상태와 맞추기 |
 | [web-layered-layout](skills/web-layered-layout/SKILL.md) | 겹침, 마스크, 장식이 있으면서 작은 화면에서도 읽히는 배치 |
 | [web-3d-interaction](skills/web-3d-interaction/SKILL.md) | 스크롤과 확대를 막지 않고 손가락으로 3D 돌리기 |
 | [web-particle-morph](skills/web-particle-morph/SKILL.md) | 입자 무리를 다른 모양으로 바꾸기 |
