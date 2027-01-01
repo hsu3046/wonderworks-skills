@@ -26,7 +26,7 @@ These eleven were written before the others, and in Korean. Keep them in Korean.
 | `web-glow-postprocessing` | Bloom, tone mapping, colour space, order of post-processing |
 | `web-particle-morph` | GPU point clouds that change shape and react to force |
 | `web-realtime-performance` | Frame loop life cycle, pausing, resizing, GPU budget experiments |
-| `web-media-experience` | Intro, hero video, play and pause state of media, cross-fade between tracks |
+| `web-media-experience` | Favicons, loading screens, hero video, play and pause state of media, cross-fade between tracks |
 | `web-reference-analysis` | Taking a site or a recording apart into scenes, states and evidence |
 | `web-experience-architecture`, `web-scroll-motion`, `web-carousel-gallery`, `web-layered-layout`, `web-overlay-navigation` | Page structure, scrolling, lists, layers, dialogs |
 
