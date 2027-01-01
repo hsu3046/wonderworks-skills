@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-코딩 에이전트에게 3D 웹 작품 만드는 법을 가르치는 스킬 18개입니다. 7개는 모델, 공간, 게임, 소리, 영상처럼 작품 자체를 다루고, 11개는 작품을 담는 웹페이지를 다룹니다. 인터랙티브 3D 갤러리 [Wonderworks](https://github.com/hsu3046/WonderWorks)를 만들며 배운 것과, 그때 필요했던 스크립트를 담았습니다.
+코딩 에이전트에게 3D 웹 작품 만드는 법을 가르치는 스킬 19개입니다. 8개는 모델, 공간, 게임, 소리, 영상처럼 작품 자체를 다루고, 11개는 작품을 담는 웹페이지를 다룹니다. 인터랙티브 3D 갤러리 [Wonderworks](https://github.com/hsu3046/WonderWorks)를 만들며 배운 것과, 그때 필요했던 스크립트를 담았습니다.
 
 공개 규격인 [Agent Skills](https://agentskills.io/specification) 형식을 따릅니다. Claude Code와 Codex가 그대로 읽고, 이 형식을 지원하는 다른 에이전트에서도 쓸 수 있습니다.
 
@@ -11,6 +11,7 @@
 | [wonder-3d-web-studio](skills/wonder-3d-web-studio/SKILL.md) | 3D 웹 작품의 기획, 연출, 검사, 마무리 |
 | [wonder-tripo-higgsfield](skills/wonder-tripo-higgsfield/SKILL.md) | Tripo와 힉스필드로 모델, 그림, 소리 만들기. 유료 서비스 없이 하는 방법도 포함 |
 | [wonder-blender-models](skills/wonder-blender-models/SKILL.md) | 무거운 원본 모델을 가볍고 움직이는 캐릭터나 물체로 다듬기 |
+| [wonder-realtime-portraits](skills/wonder-realtime-portraits/SKILL.md) | 다각도 사진 시안과 렌더를 반복 대조해 실시간 인물과 립싱크 다듬기 |
 | [wonder-3d-worlds](skills/wonder-3d-worlds/SKILL.md) | 실내, 거리, 숲, 물, 안개, 빛 같은 공간 만들기 |
 | [wonder-threejs-games](skills/wonder-threejs-games/SKILL.md) | 장면을 직접 조작하는 게임으로 만들기 |
 | [wonder-music-sfx](skills/wonder-music-sfx/SKILL.md) | 음악과 효과음을 찾고, 만들고, 자르고, 섞기 |

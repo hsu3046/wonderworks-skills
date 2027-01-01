@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real-time 3D portraits"
+  short_description: "Match a talking 3D face to multi-view photo references"
+  default_prompt: "Use $wonder-realtime-portraits to build a realistic speaking portrait, compare controlled renders to approved references and refine the face and motion."

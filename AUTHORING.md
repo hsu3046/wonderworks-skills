@@ -9,6 +9,7 @@ These rules apply to every skill in `skills/`. They keep the set cheap to load, 
 | `wonder-3d-web-studio` | The whole route from an idea to a checked web piece: brief, concepts, splitting the work, performance, visual checks, recording |
 | `wonder-tripo-higgsfield` | Generation services: connection, cost, prompts, upload and download, rights, and what to use without them |
 | `wonder-blender-models` | One object or character: from pictures or a raw mesh to a light, textured, rigged GLB. Vehicles and other hard surfaces |
+| `wonder-realtime-portraits` | Talking faces, multi-view reference fitting and visual comparison through speech and idle motion |
 | `wonder-3d-worlds` | Places: buildings, interiors, landscape, vegetation, water, fog, surfaces, baked light |
 | `wonder-threejs-games` | Play: controls, camera, procedural movement, falling bodies, aiming, waves, balance, feedback |
 | `wonder-music-sfx` | Music, sound effects, sound made in code, loops, levels, mixing |
