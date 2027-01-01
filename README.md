@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md)
 
-Eighteen skills that teach a coding agent how to make 3D web works. Seven are about the work itself: models, places, games, sound and films. Eleven are about the web page around it. They hold what we learned while building [Wonderworks](https://github.com/hsu3046/WonderWorks), a gallery of interactive 3D pieces, together with the scripts we wish we had had from the start.
+Nineteen skills that teach a coding agent how to make 3D web works. Eight are about the work itself: models, places, games, sound and films. Eleven are about the web page around it. They hold what we learned while building [Wonderworks](https://github.com/hsu3046/WonderWorks), a gallery of interactive 3D pieces, together with the scripts we wish we had had from the start.
 
 They follow the open [Agent Skills](https://agentskills.io/specification) format. Claude Code and Codex read them as they are, and so should any other agent that supports the format.
 
@@ -11,6 +11,7 @@ They follow the open [Agent Skills](https://agentskills.io/specification) format
 | [wonder-3d-web-studio](skills/wonder-3d-web-studio/SKILL.md) | Plan, direct, check and finish a 3D web work |
 | [wonder-tripo-higgsfield](skills/wonder-tripo-higgsfield/SKILL.md) | Generate models, pictures and sound with Tripo and Higgsfield, or do without them |
 | [wonder-blender-models](skills/wonder-blender-models/SKILL.md) | Turn a raw mesh into a light, textured, moving character or object |
+| [wonder-realtime-portraits](skills/wonder-realtime-portraits/SKILL.md) | Fit and animate a talking portrait through matched photo and render comparisons |
 | [wonder-3d-worlds](skills/wonder-3d-worlds/SKILL.md) | Build places: rooms, streets, forests, water, fog, light |
 | [wonder-threejs-games](skills/wonder-threejs-games/SKILL.md) | Make a scene playable and fair |
 | [wonder-music-sfx](skills/wonder-music-sfx/SKILL.md) | Find, make, cut and mix music and sound effects |
